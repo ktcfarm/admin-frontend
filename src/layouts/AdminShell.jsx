@@ -7,6 +7,7 @@ import {
   Sprout,
   Store,
   UserCheck,
+  Scale,
   Truck,
   ReceiptText,
   Palette,
@@ -35,6 +36,7 @@ const iconMap = {
   Sprout,
   Store,
   UserCheck,
+  Scale,
   Truck,
   ReceiptText,
   Palette

@@ -8,6 +8,7 @@ export const ROUTES = Object.freeze({
   CATALOG: '/catalog',
   HUBS: '/hubs',
   KYC: '/kyc',
+  INTAKE: '/intake',
   ORDERS: '/orders',
   FINANCE: '/finance',
   UI_KIT: '/ui-kit'

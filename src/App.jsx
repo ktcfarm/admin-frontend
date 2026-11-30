@@ -6,31 +6,17 @@ import { LoginPage } from './features/auth/pages/LoginPage.jsx';
 import { ResetPinPage } from './features/auth/pages/ResetPinPage.jsx';
 import { CommandCenterPage } from './features/dashboard/pages/CommandCenterPage.jsx';
 import { CatalogPage } from './features/catalog/pages/CatalogPage.jsx';
+import { FarmersPage } from './features/farmers/pages/FarmersPage.jsx';
 import { HubsPage } from './features/hubs/pages/HubsPage.jsx';
+import { IntakePage } from './features/intake/pages/IntakePage.jsx';
+import { OrdersPage } from './features/orders/pages/OrdersPage.jsx';
+import { PayoutsPage } from './features/payouts/pages/PayoutsPage.jsx';
 import { PricingPage } from './features/pricing/pages/PricingPage.jsx';
 import { UiKitShowcasePage } from './features/ui-kit/pages/UiKitShowcasePage.jsx';
 import { ACTIONS } from './core/rbac/actions.js';
-import { ROUTES, useCopy } from './core/constants/index.js';
-
-function PlaceholderPage({ title, action }) {
-  const copy = useCopy();
-
-  return (
-    <div className="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
-      <h2 className="text-xl font-bold text-gray-900 mb-2">{title}</h2>
-      <p className="text-sm text-gray-500 mb-4">
-        {copy.common.placeholderSubtitlePrefix} ({action || copy.common.generalLabel}).
-      </p>
-      <div className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#ECFDF5] text-[#0E4B2E] border border-emerald-200">
-        {copy.common.scaffoldedBadge}
-      </div>
-    </div>
-  );
-}
+import { ROUTES } from './core/constants/index.js';
 
 export function App() {
-  const copy = useCopy();
-
   return (
     <Routes>
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
@@ -74,8 +60,16 @@ export function App() {
         <Route
           path="kyc"
           element={
-            <ProtectedRoute requiredAction={ACTIONS.STAFF.VIEW}>
-              <PlaceholderPage title={copy.nav.farmerKyc} action={ACTIONS.STAFF.VIEW} />
+            <ProtectedRoute requiredAction={ACTIONS.FARMER_KYC.VIEW}>
+              <FarmersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="intake"
+          element={
+            <ProtectedRoute requiredAction={ACTIONS.GRN.VIEW}>
+              <IntakePage />
             </ProtectedRoute>
           }
         />
@@ -83,15 +77,15 @@ export function App() {
           path="orders"
           element={
             <ProtectedRoute requiredAction={ACTIONS.ORDER.VIEW}>
-              <PlaceholderPage title={copy.nav.orderRouting} action={ACTIONS.ORDER.VIEW} />
+              <OrdersPage />
             </ProtectedRoute>
           }
         />
         <Route
           path="finance"
           element={
-            <ProtectedRoute requiredAction={ACTIONS.CASH_LEDGER.VIEW}>
-              <PlaceholderPage title={copy.nav.financeLedgers} action={ACTIONS.CASH_LEDGER.VIEW} />
+            <ProtectedRoute requiredAction={ACTIONS.PAYOUT.VIEW}>
+              <PayoutsPage />
             </ProtectedRoute>
           }
         />

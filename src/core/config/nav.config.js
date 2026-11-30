@@ -40,7 +40,15 @@ export const navConfig = Object.freeze([
     label: 'Farmer KYC',
     path: ROUTES.KYC,
     iconName: 'UserCheck',
-    requiredAction: ACTIONS.STAFF.VIEW
+    requiredAction: ACTIONS.FARMER_KYC.VIEW
+  },
+  {
+    key: 'intake',
+    labelKey: 'intake',
+    label: 'Weighbridge Intake',
+    path: ROUTES.INTAKE,
+    iconName: 'Scale',
+    requiredAction: ACTIONS.GRN.VIEW
   },
   {
     key: 'orderRouting',
