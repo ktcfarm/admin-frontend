@@ -21,6 +21,7 @@ export const COPY_DICTIONARY = Object.freeze({
       cropCatalog: 'Crop Catalogue',
       ktcShops: 'KTC Shops',
       farmerKyc: 'Farmer KYC',
+      intake: 'Weighbridge Intake',
       orderRouting: 'Order Routing',
       financeLedgers: 'Finance & Ledgers',
       uiKitDev: 'UI Kit (Dev)'
@@ -380,30 +381,87 @@ export const COPY_DICTIONARY = Object.freeze({
     dashboard: {
       eyebrow: 'Operational Command',
       title: 'Command Center',
-      subtitle: 'Real-time mandi intake, spot pricing intelligence, trade routing, and farmer settlements across KTC hubs.',
+      subtitle: 'Live KTC hub onboarding, crop catalogue coverage, daily mandi pricing, compliance alerts, and recent operational activity.',
       refreshData: 'Refresh Data',
-      exportReport: 'Export Report',
+      scopeNetworkBadge: 'Network Scope: All KTC Hubs',
+      scopeHubBadgePrefix: 'Scoped Hub',
+      lastUpdatedPrefix: 'Synced',
+      errorTitle: 'Unable to Load Command Center Summary',
+      errorFallback: 'Failed to retrieve live dashboard metrics. Please try again.',
+      retryBtn: 'Retry',
+      diagnosticToggleShow: 'Show Diagnostics',
+      diagnosticToggleHide: 'Hide Diagnostics',
+      quickActions: {
+        onboardHub: 'Onboard KTC',
+        addVariety: 'Add Variety',
+        publishRates: 'Publish Daily Rates'
+      },
       stats: {
-        activeHubsTitle: 'Active Mandi Hubs',
-        activeHubsValue: '24',
-        activeHubsSubtitle: 'Operating across 4 agri-clusters',
-        activeHubsTrendValue: '+3 hubs',
-        activeHubsTrendLabel: 'this quarter',
-        intakeTitle: "Today's Crop Intake",
-        intakeValue: '1,420 MT',
-        intakeSubtitle: 'Wheat, Soybean, Mustard',
-        intakeTrendValue: '+8.4%',
-        intakeTrendLabel: 'vs yesterday',
-        turnoverTitle: 'Daily Mandi Turnover',
-        turnoverValue: '₹84.6 Lac',
-        turnoverSubtitle: 'Direct farmer bank transfers',
-        turnoverTrendValue: '+18.2%',
-        turnoverTrendLabel: 'vs last week',
-        kycTitle: 'Pending Farmer KYC',
-        kycValue: '18',
-        kycSubtitle: 'Avg turnaround: 2.1 hours',
-        kycTrendValue: '-12%',
-        kycTrendLabel: 'backlog reduced'
+        hubsTitle: 'KTC Hub Network',
+        hubsTotalSuffix: 'total',
+        hubsPendingLabel: 'pending verification',
+        hubsStaffLabel: 'assigned staff',
+        catalogTitle: 'Active Crop Varieties',
+        catalogCategoriesSuffix: 'active categories',
+        catalogPerishableLabel: 'perishable',
+        catalogNonPerishableLabel: 'non-perishable',
+        pricingTitle: 'Active Published Rates',
+        pricingTodaySuffix: 'today',
+        pricingMarginLabel: 'avg margin',
+        pricingDraftsLabel: 'drafts awaiting publish',
+        pricingOverridesLabel: 'hub overrides',
+        pricingRestrictedMarginLabel: 'Hub benchmark active',
+        alertsTitle: 'Actionable Alerts',
+        alertsClearSubtitle: 'All compliance & pricing checks clear',
+        alertsAttentionSubtitle: 'onboarding, pricing & document checks',
+        alertsPendingHubsTag: 'pending hubs',
+        alertsUnratedTag: 'unrated varieties',
+        alertsExpiringDocsTag: 'expiring docs'
+      },
+      alertsSection: {
+        title: 'Actionable Alerts & Exceptions',
+        subtitle: 'Live onboarding queues, unpriced active varieties, and compliance documents expiring within 30 days',
+        clearTitle: 'No Actionable Alerts',
+        clearDescription: 'All KTC hubs are verified, active varieties have published rates, and no compliance documents expire in the next 30 days.',
+        pendingHubsHeading: 'Hubs Pending Onboarding Verification',
+        reviewHubCta: 'Review Hub',
+        unratedVarietiesHeading: 'Active Varieties Without Published Rate',
+        publishRateCta: 'Set Rate',
+        moreCountPrefix: '+',
+        moreCountSuffix: 'more varieties',
+        expiringDocsHeading: 'Compliance Documents Expiring Soon (30 Days)',
+        inspectDocCta: 'View Hub',
+        expiresOnPrefix: 'Expires',
+        expiredBadge: 'Expired',
+        docStatuses: {
+          PENDING: 'Pending',
+          APPROVED: 'Approved',
+          REJECTED: 'Rejected'
+        },
+        docTypes: {
+          PAN_CARD: 'PAN Card',
+          AADHAAR_CARD: 'Aadhaar Card',
+          OWNER_PHOTO: 'Owner Photo',
+          FSSAI_LICENSE: 'FSSAI License',
+          SHOP_ESTABLISHMENT: 'Shop Establishment',
+          PREMISES_PROOF: 'Premises Proof',
+          SHOP_EXTERIOR_PHOTO: 'Shop Exterior Photo',
+          SHOP_INTERIOR_PHOTO: 'Shop Interior Photo',
+          CANCELLED_CHEQUE: 'Cancelled Cheque',
+          FRANCHISE_AGREEMENT: 'Franchise Agreement',
+          GST_CERTIFICATE: 'GST Certificate',
+          WEIGHING_SCALE_CERT: 'Weighing Scale Cert',
+          APMC_LICENSE: 'APMC License',
+          SECURITY_DEPOSIT_RECEIPT: 'Security Deposit Receipt'
+        }
+      },
+      activitySection: {
+        title: 'Recent Operational Activity',
+        subtitle: 'Latest 5 audit log events within your active scope',
+        emptyTitle: 'No Recent Audit Events',
+        emptyDescription: 'Recent pricing updates, hub onboarding changes, and catalog actions will appear here.',
+        systemActor: 'System',
+        entityPrefix: 'Entity'
       },
       diagnosticTitle: 'Live Session & RBAC Diagnostic',
       diagnosticSubtitle: 'Active authorization state verified against backend rules',
@@ -413,17 +471,11 @@ export const COPY_DICTIONARY = Object.freeze({
       activeWorkingRole: 'Active Working Role',
       assignedRoles: 'Assigned Roles',
       assignedHub: 'Assigned Hub',
-      defaultHubName: 'Indore Central',
+      defaultHubName: 'All Active Hubs',
       defaultUserName: 'Root Admin',
       roleCapabilitiesHeading: 'Role Permission Capabilities',
       securityModelLabel: 'Security Model: Canonical RBAC v1',
       leastPrivilegeLabel: 'Strict Principle of Least Privilege',
-      clustersTitle: 'Regional Mandi Clusters',
-      allLiveLabel: 'All Live',
-      settlementTitle: 'KTC Farmer Direct Settlement',
-      settlementDescription: '99.8% of daily weighbridge intake tickets were settled directly via Aadhaar-linked bank accounts within 15 minutes of electronic weighment.',
-      zeroCashRisk: 'Zero Cash Risk',
-      digitalAuditTrail: 'Fully Digital Audit Trail',
       rbacCapabilities: {
         mandiRateViewTitle: 'Mandi Rate Benchmark',
         mandiRateViewDesc: 'View live market rate ticker',
@@ -439,13 +491,7 @@ export const COPY_DICTIONARY = Object.freeze({
         orderViewDesc: 'Dispatch bulk crop freight',
         ledgerViewTitle: 'Finance Ledgers & Settlement',
         ledgerViewDesc: 'Direct DBT payments to farmers'
-      },
-      clusters: [
-        { name: 'Indore Central Hub', meta: 'Madhya Pradesh • 580 MT today', status: 'Operational' },
-        { name: 'Kota Grain Terminal', meta: 'Rajasthan • 420 MT today', status: 'Operational' },
-        { name: 'Ujjain Agro Hub', meta: 'Madhya Pradesh • 290 MT today', status: 'Operational' },
-        { name: 'Neemuch Mustard Yard', meta: 'Madhya Pradesh • 130 MT today', status: 'Operational' }
-      ]
+      }
     },
     errors: {
       requiredIdentifier: 'Please enter your phone number or email.',
@@ -472,15 +518,21 @@ export const COPY_DICTIONARY = Object.freeze({
       tabs: {
         varieties: 'Varieties',
         crops: 'Master Crops',
-        categories: 'Categories'
+        categories: 'Categories',
+        lots: 'Harvest Lots',
+        reviews: 'Buyer Reviews'
       },
       actions: {
         createVariety: 'Add Variety',
         createCrop: 'Add Crop',
         createCategory: 'Add Category',
+        createLot: 'Add Harvest Lot',
         view: 'View',
         edit: 'Edit',
         delete: 'Delete',
+        approve: 'Approve',
+        reject: 'Reject',
+        hide: 'Hide',
         cancel: 'Cancel',
         saveCreate: 'Create',
         saveUpdate: 'Save Changes',
@@ -587,6 +639,26 @@ export const COPY_DICTIONARY = Object.freeze({
         uploadingImageBtn: 'Uploading...',
         activeLabel: 'Active in Catalogue',
         activeDesc: 'Inactive items are hidden from new mandi rate and GRN forms.',
+        marketplaceDetailsTitle: 'Marketplace Details (Description, Origin & Certificate)',
+        marketplaceDetailsHint: 'Optional consumer product page details, origin, packaging, gallery, and FSSAI/APMC certificate.',
+        descriptionEnLabel: 'Product Description (EN)',
+        descriptionEnPlaceholder: 'e.g. Export-grade single-origin harvest with uniform sizing.',
+        descriptionHiLabel: 'Product Description (HI)',
+        descriptionHiPlaceholder: 'उदा. समान आकार की निर्यात-गुणवत्ता वाली ताज़ा फसल।',
+        originRegionLabel: 'Origin Region',
+        originRegionPlaceholder: 'e.g. Nashik / Karnal',
+        packagingSpecLabel: 'Packaging Standard',
+        packagingSpecPlaceholder: 'e.g. 50 kg Mesh Bags',
+        curingLabel: 'Curing / Sorting Method',
+        curingPlaceholder: 'e.g. Sun-Cured • Machine Graded',
+        featuredFarmerLabel: 'Featured Farmer / FPO Name',
+        featuredFarmerPlaceholder: 'e.g. Sahyadri Farmers Producer Co.',
+        galleryUrlsLabel: 'Additional Gallery Image URLs (comma or newline separated)',
+        galleryUrlsPlaceholder: 'https://.../img1.jpg, https://.../img2.jpg',
+        certificateLabel: 'FSSAI / APMC Batch Test Certificate',
+        certificateFormats: 'PDF, JPG, PNG, WebP (Public R2 Bucket)',
+        uploadCertificateBtn: 'Upload Certificate',
+        replaceCertificateBtn: 'Replace Certificate',
         validationSummary: 'Please check the highlighted fields and try again.',
         validationNameEnRequired: 'English name is required.',
         validationNameHiRequired: 'Hindi name is required.',
@@ -596,7 +668,19 @@ export const COPY_DICTIONARY = Object.freeze({
         validationPerishabilityRequired: 'Please select a perishability classification.',
         validationBaseUnitRequired: 'Please select a base unit.',
         validationConversionPositive: 'All unit conversion multipliers must be numbers greater than 0.',
-        validationGradeRequired: 'Every quality grade row requires a unique code and English label.'
+        validationGradeRequired: 'Every quality grade row requires a unique code and English label.',
+        validationSpecRequired: 'Every crop parameter row requires both a label and a value.'
+      },
+      specsEditor: {
+        title: 'Crop Parameters & Specs',
+        subtitle: 'Define crop-specific buyer parameters (e.g. Grain Length: 8.3mm+, Oil Content: 42%, Size Grade: 55mm+).',
+        addBtn: 'Add Parameter',
+        labelField: 'Parameter Label',
+        labelPlaceholder: 'e.g. Grain Length / Oil Content',
+        valueField: 'Value',
+        valuePlaceholder: 'e.g. 8.3mm+ / 42%',
+        iconField: 'Icon',
+        emptyNotice: 'No custom parameters added yet. Default moisture, shelf life, foreign matter, and base unit will appear as fallback.'
       },
       unitEditor: {
         title: 'Trade Unit Conversions',
@@ -658,9 +742,156 @@ export const COPY_DICTIONARY = Object.freeze({
         varietyCreated: 'Crop Variety Created',
         varietyUpdated: 'Crop Variety Updated',
         varietyDeleted: 'Crop Variety Deleted',
-        imageUploaded: 'Catalogue Image Uploaded',
-        imageUploadedMsg: 'Public image uploaded to R2 and attached.',
+        lotCreated: 'Harvest Lot Created',
+        lotUpdated: 'Harvest Lot Updated',
+        lotStatusUpdated: 'Harvest Lot Status Updated',
+        reviewModerated: 'Buyer Review Updated',
+        imageUploaded: 'Catalogue File Uploaded',
+        imageUploadedMsg: 'Public file uploaded to R2 and attached.',
         actionFailed: 'Catalog Operation Failed'
+      },
+      lots: {
+        createTitle: 'Create Harvest Lot',
+        editTitle: 'Edit Harvest Lot',
+        desc: 'Register a farmer or hub harvest batch with grade, moisture %, and live wholesale pricing.',
+        allStatuses: 'All Lot Statuses',
+        allHubs: 'All KTC Hubs',
+        searchPlaceholder: 'Search lot code, farmer, variety, or hub...',
+        emptyTitle: 'No Harvest Lots Found',
+        emptyDesc: 'Create a farmer or hub harvest lot so buyers can compare local supplier lots.',
+        columns: {
+          lotCode: 'Lot Code & Farmer',
+          varietyHub: 'Variety & Hub',
+          gradeQty: 'Grade & Available',
+          pricing: 'Lot Price / Strike',
+          moisture: 'Moisture %',
+          status: 'Approval',
+          actions: 'Actions'
+        },
+        fields: {
+          varietyLabel: 'Crop Variety',
+          varietyPlaceholder: 'Select crop variety',
+          hubLabel: 'KTC Hub',
+          hubPlaceholder: 'Select active hub',
+          lotCodeLabel: 'Lot Code (optional)',
+          lotCodePlaceholder: 'Auto-generated if left blank (e.g. #NSK-4821)',
+          farmerNameLabel: 'Farmer / FPO Display Name',
+          farmerNamePlaceholder: 'e.g. Rameshwar Patil (Patil Agro)',
+          gradeCodeLabel: 'Grade Code',
+          gradeCodePlaceholder: 'e.g. GRADE_A',
+          unitLabel: 'Trade Unit',
+          availableQtyLabel: 'Available Quantity',
+          pricePerUnitLabel: 'Lot Price (₹ / unit)',
+          strikePriceLabel: 'Strike Price / Benchmark (₹, optional)',
+          moistureLabel: 'Measured Moisture (%)',
+          verifiedLabel: 'Verified Farmgate Lot',
+          verifiedDesc: 'Display verified checkmark badge on buyer product listing.'
+        },
+        statuses: {
+          PENDING: 'Pending Approval',
+          APPROVED: 'Approved',
+          REJECTED: 'Rejected',
+          ARCHIVED: 'Archived'
+        },
+        rejectModalTitle: 'Reject Harvest Lot',
+        rejectReasonLabel: 'Rejection Reason',
+        rejectReasonPlaceholder: 'Explain why this lot is rejected (e.g. excess moisture)...'
+      },
+      reviews: {
+        allStatuses: 'All Review Statuses',
+        allRatings: 'All Ratings',
+        searchPlaceholder: 'Search review comment, buyer, or variety...',
+        emptyTitle: 'No Buyer Reviews Found',
+        emptyDesc: 'Wholesale buyer lot ratings and reviews will appear here for moderation.',
+        columns: {
+          buyer: 'Buyer & Business',
+          variety: 'Variety / Lot',
+          rating: 'Rating & Tags',
+          comment: 'Comment',
+          status: 'Status',
+          actions: 'Moderation'
+        },
+        statuses: {
+          PENDING: 'Pending Review',
+          APPROVED: 'Approved',
+          HIDDEN: 'Hidden'
+        },
+        verifiedBuyerBadge: 'Verified Buyer',
+        repeatBuyerBadge: 'Repeat Buyer'
+      }
+    },
+    farmers: {
+      eyebrow: 'Farmer Network & Compliance',
+      title: 'Farmer e-KYC Verification',
+      subtitle: 'Review farmer identity portraits, masked Aadhaar records, farm GPS coordinates, assigned KTS hubs, and bank payout accounts.',
+      refresh: 'Refresh',
+      clearFilters: 'Clear Filters',
+      searchPlaceholder: 'Search farmer name, phone, village, district, or pincode...',
+      allStatuses: 'All KYC Statuses',
+      allHubs: 'All Assigned Hubs',
+      emptyTitle: 'No Farmers Found',
+      emptyDesc: 'Registered farmer e-KYC submissions will appear here for verification.',
+      stats: {
+        total: 'Total Farmers (Page)',
+        pending: 'Pending Review',
+        verified: 'Verified',
+        rejected: 'Rejected'
+      },
+      statuses: {
+        PENDING: 'Pending Verification',
+        VERIFIED: 'Verified',
+        REJECTED: 'Rejected'
+      },
+      onboardingSteps: {
+        NOT_STARTED: 'Not Started',
+        IDENTITY: 'Identity',
+        LOCATION: 'Farm & Crops',
+        COMPLETED: 'Submitted'
+      },
+      columns: {
+        farmer: 'Farmer & Contact',
+        location: 'Village & District',
+        aadhaar: 'Aadhaar & Bank',
+        assignedHub: 'Assigned Hub',
+        kycStatus: 'e-KYC Status',
+        actions: 'Actions'
+      },
+      actions: {
+        review: 'Review KYC',
+        approve: 'Approve e-KYC',
+        reject: 'Reject e-KYC',
+        verifiedPill: 'e-KYC Verified',
+        updateHub: 'Update Hub Assignment',
+        cancel: 'Cancel',
+        confirmReject: 'Confirm Rejection'
+      },
+      detail: {
+        title: 'Farmer e-KYC Dossier',
+        identityTitle: 'Identity & Aadhaar',
+        locationTitle: 'Farm Location & Produce',
+        bankTitle: 'Settlement Bank Account',
+        reviewTitle: 'Verification & Hub Assignment',
+        assignHubLabel: 'Assign KTS Hub',
+        assignHubPlaceholder: 'Select active KTS hub (optional)',
+        noHubAssigned: 'Auto-assigned on approval / Unassigned',
+        noAadhaar: 'Aadhaar not submitted yet',
+        noBank: 'Bank account not submitted yet',
+        gpsLabel: 'GPS Coordinates',
+        landSizeLabel: 'Land Holding',
+        acresSuffix: 'Acres',
+        primaryCropsLabel: 'Primary Crops',
+        rejectionReasonLabel: 'Rejection Reason',
+        rejectionReasonPlaceholder: 'Explain why KYC was rejected (e.g. blurry selfie, mismatched bank IFSC)...',
+        rejectionReasonRequired: 'Please provide a clear rejection reason for the farmer.',
+        readOnlyNotice: 'Hub Managers have read-only visibility into farmer KYC profiles assigned to their hub.',
+        reviewedAtLabel: 'Last Reviewed'
+      },
+      toasts: {
+        approvedTitle: 'Farmer e-KYC Approved',
+        approvedMessage: 'The farmer is now verified for KTC supply token booking and settlements.',
+        rejectedTitle: 'Farmer e-KYC Rejected',
+        rejectedMessage: 'The farmer has been notified to update and resubmit their details.',
+        actionFailedTitle: 'KYC Review Failed'
       }
     },
     pricing: {
@@ -827,6 +1058,241 @@ export const COPY_DICTIONARY = Object.freeze({
         bulkSavedMessage: 'Daily rate batch processed successfully.',
         actionFailedTitle: 'Pricing Operation Failed'
       }
+    },
+    intake: {
+      eyebrow: 'Hub Operations & Procurement',
+      title: 'Weighbridge Intake & GRN',
+      subtitle: 'Verify incoming farmer supply tokens, weigh lots at the dharam-kanta, issue Goods Receipt Notes, and auto-stock Buyer Marketplace inventory.',
+      refresh: 'Refresh',
+      clearFilters: 'Clear Filters',
+      tabs: {
+        tokens: 'Incoming Supply Tokens',
+        grns: 'Issued GRNs'
+      },
+      searchPlaceholder: 'Search token #, GRN #, farmer, phone, or vehicle #...',
+      allHubs: 'All KTC Hubs',
+      allStatuses: 'All Token Statuses',
+      allPayments: 'All Payment Statuses',
+      emptyTokensTitle: 'No Supply Tokens Found',
+      emptyTokensDesc: 'Scheduled farmer drop-off tokens awaiting weighbridge arrival will appear here.',
+      emptyGrnsTitle: 'No GRNs Issued Yet',
+      emptyGrnsDesc: 'Completed weighments and Goods Receipt Notes will appear here.',
+      tokenStatuses: {
+        BOOKED: 'Booked / Awaiting Gate',
+        ARRIVED: 'Arrived at Gate',
+        WEIGHED: 'Weighed',
+        GRN_ISSUED: 'Completed (GRN Issued)',
+        COMPLETED: 'Completed (GRN Issued)',
+        CANCELLED: 'Cancelled',
+        EXPIRED: 'Expired',
+        NO_SHOW: 'No Show'
+      },
+      paymentStatuses: {
+        UNPAID: 'Unpaid / Escrow',
+        PARTIALLY_PAID: 'Partially Paid',
+        PAID: 'Paid'
+      },
+      columns: {
+        token: 'Token & Schedule',
+        farmer: 'Farmer & Vehicle',
+        crop: 'Crop & Grade',
+        estimate: 'Est. Qty & Locked Rate',
+        hub: 'Hub',
+        status: 'Status',
+        actions: 'Actions',
+        grn: 'GRN & Token #',
+        netWeight: 'Net Billable Weight',
+        netPayable: 'Net Payable & Payout'
+      },
+      actions: {
+        weighGrn: 'Weigh & Issue GRN',
+        grnIssued: 'GRN Issued',
+        cancel: 'Cancel',
+        issueGrnSubmit: 'Confirm Weighment & Issue GRN'
+      },
+      drawer: {
+        title: 'Weighbridge Intake & Issue GRN',
+        subtitlePrefix: 'Supply Token',
+        grossWeightLabel: 'Gross Weight (kg)',
+        tareWeightLabel: 'Tare Weight (kg)',
+        moistureLabel: 'Measured Moisture (%)',
+        moistureDedLabel: 'Moisture Deduction (kg)',
+        foreignDedLabel: 'Foreign Matter Deduction (kg)',
+        gradeLabel: 'Verified Grade',
+        extraDedLabel: 'Extra Quality Deduction (₹)',
+        notesLabel: 'Weighbridge Operator Notes',
+        notesPlaceholder: 'Optional grading or weighbridge remarks...',
+        previewTitle: 'Live GRN Settlement Preview',
+        netWeightLabel: 'Net Unloaded Weight',
+        billableLabel: 'Net Billable Weight',
+        grossPayableLabel: 'Gross Value',
+        deductionsTotalLabel: 'Total Deductions',
+        netPayableLabel: 'Net Farmer Payable',
+        autoStockHint: 'Confirming weighment issues the GRN, adds Hub Inventory & Buyer HarvestLot stock, and queues the Farmer Payout.'
+      },
+      toasts: {
+        issuedTitle: 'GRN Issued & Inventory Updated',
+        issuedPrefix: 'Created GRN',
+        actionFailedTitle: 'Weighbridge Operation Failed'
+      }
+    },
+    payouts: {
+      eyebrow: 'Farmer Escrow & Settlements',
+      title: 'Finance & Farmer Payouts',
+      subtitle: 'Audit GRN-backed farmer liabilities, settle pending escrow payouts with bank UTR / UPI references, and notify farmers immediately.',
+      refresh: 'Refresh',
+      clearFilters: 'Clear Filters',
+      searchPlaceholder: 'Search payout #, GRN #, farmer name, phone, or UTR...',
+      allStatuses: 'All Payout Statuses',
+      allHubs: 'All KTC Hubs',
+      emptyTitle: 'No Payouts Found',
+      emptyDesc: 'Farmer escrow payouts generated by Hub GRN issuance will appear here.',
+      stats: {
+        pendingEscrow: 'Pending Escrow',
+        settledTotal: 'Settled Total',
+        pendingCount: 'Awaiting Settlement',
+        settledCount: 'Settled Transfers'
+      },
+      statuses: {
+        INITIATED: 'Pending Escrow',
+        PROCESSING: 'Processing',
+        SUCCESS: 'Settled',
+        FAILED: 'Failed'
+      },
+      methods: {
+        BANK_TRANSFER: 'Bank Transfer (NEFT / IMPS)',
+        MANUAL_UPI: 'UPI Transfer',
+        CASH: 'Hub Cash Counter',
+        GATEWAY: 'Gateway'
+      },
+      columns: {
+        payout: 'Payout & GRN #',
+        farmer: 'Farmer & Bank',
+        cropWeight: 'Produce & Billable Wt.',
+        amount: 'Payable Amount',
+        utr: 'Method & UTR',
+        status: 'Status',
+        actions: 'Settlement'
+      },
+      actions: {
+        settle: 'Settle Payout',
+        settled: 'Settled',
+        viewReceipt: 'View Receipt',
+        cancel: 'Cancel',
+        confirmSettle: 'Confirm Settlement'
+      },
+      modal: {
+        title: 'Settle Farmer Payout',
+        amountLabel: 'Settlement Amount (₹)',
+        amountInvalid: 'Enter a valid settlement amount up to the pending balance.',
+        remainingPrefix: 'Remaining balance after this payment:',
+        remainingSuffix: '(creates next pending payout)',
+        methodLabel: 'Settlement Channel',
+        utrLabel: 'UTR / Bank Transaction Reference',
+        utrPlaceholder: 'e.g. SBIN261128492014',
+        cashRefLabel: 'Cash Voucher / Receipt # (Optional)',
+        cashRefPlaceholder: 'Optional voucher or cash receipt number...',
+        utrRequired: 'Please enter a valid UTR or transaction reference (min 4 chars).',
+        receiptLabel: 'Payment Proof / Voucher Image',
+        receiptOptional: 'Optional',
+        receiptUpload: 'Upload Proof',
+        receiptReplace: 'Replace',
+        receiptPreview: 'Preview',
+        receiptUploading: 'Uploading...',
+        notesLabel: 'Settlement Notes (Optional)',
+        notesPlaceholder: 'IMPS batch, cash voucher, or confirmation remark...'
+      },
+      toasts: {
+        settledTitle: 'Farmer Payout Settled',
+        settledMessage: 'GRN marked Paid and farmer notified with confirmation.',
+        partialSettledMessage: 'Partial payment recorded, GRN marked Partially Paid, and next pending payout queued.',
+        actionFailedTitle: 'Payout Settlement Failed'
+      }
+    },
+    orders: {
+      eyebrow: 'Wholesale Fulfillment & Routing',
+      title: 'Order Routing & Dispatch',
+      subtitle: 'Review incoming buyer wholesale orders, confirm & pack hub inventory, assign transport vehicles, and mark deliveries.',
+      refresh: 'Refresh',
+      clearFilters: 'Clear Filters',
+      searchPlaceholder: 'Search order #, buyer name, phone, or crop...',
+      allStatuses: 'All Order Statuses',
+      allHubs: 'All KTC Hubs',
+      emptyTitle: 'No Wholesale Orders Found',
+      emptyDesc: 'Wholesale buyer orders placed from the app will appear here for confirmation and dispatch.',
+      stats: {
+        activeOrders: 'Active Orders',
+        awaitingConfirm: 'New / Placed',
+        inTransit: 'Out for Delivery',
+        deliveredTotal: 'Delivered Orders'
+      },
+      statuses: {
+        PLACED: 'Placed',
+        CONFIRMED: 'Confirmed',
+        PACKED: 'Packed & Ready',
+        OUT_FOR_DELIVERY: 'Out for Delivery',
+        DELIVERED: 'Delivered',
+        CANCELLED: 'Cancelled',
+        RETURNED: 'Returned'
+      },
+      fulfillment: {
+        KTC_DELIVERY: 'KTC Delivery',
+        SELF_PICKUP: 'Self Pickup'
+      },
+      paymentStatuses: {
+        PENDING: 'Pending',
+        COLLECTED: 'Collected',
+        FAILED: 'Failed',
+        REFUNDED: 'Refunded'
+      },
+      columns: {
+        order: 'Order # & Date',
+        buyer: 'Buyer & Fulfillment',
+        items: 'Produce Lots',
+        total: 'Total Amount',
+        hub: 'Hub',
+        status: 'Status',
+        actions: 'Actions'
+      },
+      actions: {
+        viewOrder: 'Manage',
+        confirmOrder: 'Confirm Order',
+        markPacked: 'Mark Packed',
+        dispatchOrder: 'Dispatch Truck',
+        markDelivered: 'Mark Delivered',
+        cancelOrder: 'Cancel Order',
+        confirmCancel: 'Confirm Cancellation',
+        close: 'Close'
+      },
+      drawer: {
+        title: 'Wholesale Order Details',
+        buyerSection: 'Buyer & Delivery Destination',
+        hubSection: 'Fulfillment Hub',
+        itemsSection: 'Ordered Produce Items',
+        chargesSection: 'Invoice Breakdown',
+        dispatchSection: 'Dispatch & Vehicle Details',
+        dispatchHint: 'Moving to Out for Delivery deducts reserved hub inventory once and notifies the buyer.',
+        cancelHint: 'Cancelling releases reserved hub inventory back to available stock.',
+        vehicleLabel: 'Vehicle Number',
+        vehiclePlaceholder: 'e.g. HR-55-AB-4412',
+        driverNameLabel: 'Driver / Carrier Name',
+        driverNamePlaceholder: 'e.g. Ramesh Yadav',
+        driverPhoneLabel: 'Driver Phone',
+        driverPhonePlaceholder: '+91 98XXXXXXXX',
+        notesLabel: 'Dispatch / Operator Notes',
+        notesPlaceholder: 'Gate pass, weighbridge slip, or route instructions...',
+        cancelReasonLabel: 'Cancellation Reason',
+        cancelReasonPlaceholder: 'Reason for cancelling this order...',
+        markPaidLabel: 'Mark payment as Collected on delivery',
+        subtotalLabel: 'Produce Subtotal',
+        savingsLabel: 'Bulk Tier Savings',
+        totalLabel: 'Grand Total'
+      },
+      toasts: {
+        updatedTitle: 'Order Status Updated',
+        updatedMessage: 'Order status updated and buyer notified.',
+        actionFailedTitle: 'Order Update Failed'
+      }
     }
   },
   HI: {
@@ -849,6 +1315,7 @@ export const COPY_DICTIONARY = Object.freeze({
       cropCatalog: 'फसल सूची',
       ktcShops: 'केटीसी केंद्र',
       farmerKyc: 'किसान केवाईसी',
+      intake: 'तौल एवं जीआरएन',
       orderRouting: 'ऑर्डर रूटिंग',
       financeLedgers: 'वित्त और बहीखाता',
       uiKitDev: 'यूआई किट (देव)'
@@ -1208,30 +1675,87 @@ export const COPY_DICTIONARY = Object.freeze({
     dashboard: {
       eyebrow: 'परिचालन कमांड',
       title: 'कमांड सेंटर',
-      subtitle: 'केटीसी केंद्रों में रीयल-टाइम मंडी आवक, स्पॉट मूल्य जानकारी, व्यापार रूटिंग और किसान भुगतान।',
+      subtitle: 'लाइव केटीसी केंद्र सत्यापन, फसल सूची कवरेज, दैनिक मंडी दरें, अनुपालन अलर्ट और हाल की परिचालन गतिविधि।',
       refreshData: 'डेटा रिफ्रेश करें',
-      exportReport: 'रिपोर्ट निर्यात करें',
+      scopeNetworkBadge: 'नेटवर्क दायरा: सभी केटीसी केंद्र',
+      scopeHubBadgePrefix: 'चयनित केंद्र',
+      lastUpdatedPrefix: 'सिंक समय',
+      errorTitle: 'कमांड सेंटर सारांश लोड नहीं हो सका',
+      errorFallback: 'लाइव डैशबोर्ड आंकड़े प्राप्त करने में समस्या हुई। कृपया पुनः प्रयास करें।',
+      retryBtn: 'पुनः प्रयास करें',
+      diagnosticToggleShow: 'निदान दिखाएं',
+      diagnosticToggleHide: 'निदान छिपाएं',
+      quickActions: {
+        onboardHub: 'नया केंद्र जोड़ें',
+        addVariety: 'नई किस्म जोड़ें',
+        publishRates: 'दैनिक दर प्रकाशित करें'
+      },
       stats: {
-        activeHubsTitle: 'सक्रिय मंडी केंद्र',
-        activeHubsValue: '24',
-        activeHubsSubtitle: '4 कृषि क्लस्टर में सक्रिय',
-        activeHubsTrendValue: '+3 केंद्र',
-        activeHubsTrendLabel: 'इस तिमाही',
-        intakeTitle: 'आज की फसल आवक',
-        intakeValue: '1,420 MT',
-        intakeSubtitle: 'गेहूँ, सोयाबीन, सरसों',
-        intakeTrendValue: '+8.4%',
-        intakeTrendLabel: 'कल की तुलना में',
-        turnoverTitle: 'दैनिक मंडी कारोबार',
-        turnoverValue: '₹84.6 लाख',
-        turnoverSubtitle: 'किसानों को सीधा बैंक हस्तांतरण',
-        turnoverTrendValue: '+18.2%',
-        turnoverTrendLabel: 'पिछले सप्ताह से',
-        kycTitle: 'लंबित किसान केवाईसी',
-        kycValue: '18',
-        kycSubtitle: 'औसत समय: 2.1 घंटे',
-        kycTrendValue: '-12%',
-        kycTrendLabel: 'लंबित कार्य में कमी'
+        hubsTitle: 'केटीसी केंद्र नेटवर्क',
+        hubsTotalSuffix: 'कुल',
+        hubsPendingLabel: 'सत्यापन लंबित',
+        hubsStaffLabel: 'नियुक्त स्टाफ',
+        catalogTitle: 'सक्रिय फसल किस्में',
+        catalogCategoriesSuffix: 'सक्रिय श्रेणियां',
+        catalogPerishableLabel: 'जल्द खराब',
+        catalogNonPerishableLabel: 'गैर-नाशवान',
+        pricingTitle: 'सक्रिय प्रकाशित दरें',
+        pricingTodaySuffix: 'आज',
+        pricingMarginLabel: 'औसत मार्जिन',
+        pricingDraftsLabel: 'प्रकाशन लंबित ड्राफ़्ट',
+        pricingOverridesLabel: 'केंद्र ओवरराइड',
+        pricingRestrictedMarginLabel: 'केंद्र बेंचमार्क सक्रिय',
+        alertsTitle: 'कार्रवाई योग्य अलर्ट',
+        alertsClearSubtitle: 'सभी अनुपालन और मूल्य जांच स्पष्ट हैं',
+        alertsAttentionSubtitle: 'ऑनबोर्डिंग, मूल्य और दस्तावेज़ जांच',
+        alertsPendingHubsTag: 'लंबित केंद्र',
+        alertsUnratedTag: 'बिना दर किस्में',
+        alertsExpiringDocsTag: 'समाप्त होते दस्तावेज़'
+      },
+      alertsSection: {
+        title: 'कार्रवाई योग्य अलर्ट एवं अपवाद',
+        subtitle: 'लंबित केंद्र सत्यापन, बिना प्रकाशित दर वाली किस्में और अगले 30 दिनों में समाप्त होने वाले दस्तावेज़',
+        clearTitle: 'कोई लंबित अलर्ट नहीं',
+        clearDescription: 'सभी केटीसी केंद्र सत्यापित हैं, सक्रिय किस्मों की दरें प्रकाशित हैं, और कोई दस्तावेज़ 30 दिनों में समाप्त नहीं हो रहा है।',
+        pendingHubsHeading: 'सत्यापन लंबित केटीसी केंद्र',
+        reviewHubCta: 'केंद्र देखें',
+        unratedVarietiesHeading: 'बिना प्रकाशित दर वाली सक्रिय किस्में',
+        publishRateCta: 'दर सेट करें',
+        moreCountPrefix: '+',
+        moreCountSuffix: 'अन्य किस्में',
+        expiringDocsHeading: 'शीघ्र समाप्त होने वाले दस्तावेज़ (30 दिन)',
+        inspectDocCta: 'केंद्र खोलें',
+        expiresOnPrefix: 'समाप्ति',
+        expiredBadge: 'समाप्त',
+        docStatuses: {
+          PENDING: 'लंबित',
+          APPROVED: 'स्वीकृत',
+          REJECTED: 'अस्वीकृत'
+        },
+        docTypes: {
+          PAN_CARD: 'पैन कार्ड',
+          AADHAAR_CARD: 'आधार कार्ड',
+          OWNER_PHOTO: 'मालिक की फोटो',
+          FSSAI_LICENSE: 'FSSAI लाइसेंस',
+          SHOP_ESTABLISHMENT: 'दुकान पंजीकरण',
+          PREMISES_PROOF: 'परिसर प्रमाण',
+          SHOP_EXTERIOR_PHOTO: 'बाहरी फोटो',
+          SHOP_INTERIOR_PHOTO: 'आंतरिक फोटो',
+          CANCELLED_CHEQUE: 'रद्द चेक',
+          FRANCHISE_AGREEMENT: 'फ्रैंचाइज़ी अनुबंध',
+          GST_CERTIFICATE: 'GST प्रमाणपत्र',
+          WEIGHING_SCALE_CERT: 'तौल कांटा प्रमाणपत्र',
+          APMC_LICENSE: 'APMC लाइसेंस',
+          SECURITY_DEPOSIT_RECEIPT: 'सुरक्षा जमा रसीद'
+        }
+      },
+      activitySection: {
+        title: 'हाल की परिचालन गतिविधि',
+        subtitle: 'आपके सक्रिय दायरे में नवीनतम 5 ऑडिट लॉग घटनाएं',
+        emptyTitle: 'कोई हालिया ऑडिट गतिविधि नहीं',
+        emptyDescription: 'मूल्य अपडेट, केंद्र सत्यापन और फसल सूची के बदलाव यहां दिखाई देंगे।',
+        systemActor: 'सिस्टम',
+        entityPrefix: 'इकाई'
       },
       diagnosticTitle: 'लाइव सत्र एवं RBAC निदान',
       diagnosticSubtitle: 'बैकएंड नियमों के विरुद्ध सक्रिय प्राधिकरण स्थिति सत्यापित',
@@ -1241,17 +1765,11 @@ export const COPY_DICTIONARY = Object.freeze({
       activeWorkingRole: 'सक्रिय कार्य भूमिका',
       assignedRoles: 'निर्धारित भूमिकाएं',
       assignedHub: 'निर्धारित केंद्र',
-      defaultHubName: 'इंदौर सेंट्रल',
+      defaultHubName: 'सभी सक्रिय केंद्र',
       defaultUserName: 'रूट एडमिन',
       roleCapabilitiesHeading: 'भूमिका अनुमति क्षमताएं',
       securityModelLabel: 'सुरक्षा मॉडल: कैनोनिकल RBAC v1',
       leastPrivilegeLabel: 'न्यूनतम विशेषाधिकार सिद्धांत',
-      clustersTitle: 'क्षेत्रीय मंडी क्लस्टर',
-      allLiveLabel: 'सभी सक्रिय',
-      settlementTitle: 'केटीसी किसान सीधा भुगतान',
-      settlementDescription: 'दैनिक तौल पर्चियों में से 99.8% का भुगतान इलेक्ट्रॉनिक तौल के 15 मिनट के भीतर सीधे आधार-लिंक्ड बैंक खातों में किया गया।',
-      zeroCashRisk: 'शून्य नकद जोखिम',
-      digitalAuditTrail: 'पूर्ण डिजिटल ऑडिट ट्रेल',
       rbacCapabilities: {
         mandiRateViewTitle: 'मंडी दर बेंचमार्क',
         mandiRateViewDesc: 'लाइव बाजार दर टिकर देखें',
@@ -1267,13 +1785,7 @@ export const COPY_DICTIONARY = Object.freeze({
         orderViewDesc: 'थोक फसल परिवहन भेजें',
         ledgerViewTitle: 'वित्त बहीखाता और निपटान',
         ledgerViewDesc: 'किसानों को सीधा डीबीटी भुगतान'
-      },
-      clusters: [
-        { name: 'इंदौर सेंट्रल हब', meta: 'मध्य प्रदेश • आज 580 MT', status: 'सक्रिय' },
-        { name: 'कोटा ग्रेन टर्मिनल', meta: 'राजस्थान • आज 420 MT', status: 'सक्रिय' },
-        { name: 'उज्जैन एग्रो हब', meta: 'मध्य प्रदेश • आज 290 MT', status: 'सक्रिय' },
-        { name: 'नीमच सरसों यार्ड', meta: 'मध्य प्रदेश • आज 130 MT', status: 'सक्रिय' }
-      ]
+      }
     },
     errors: {
       requiredIdentifier: 'कृपया अपना फ़ोन नंबर या ईमेल दर्ज करें।',
@@ -1300,15 +1812,21 @@ export const COPY_DICTIONARY = Object.freeze({
       tabs: {
         varieties: 'किस्में',
         crops: 'मुख्य फसलें',
-        categories: 'श्रेणियां'
+        categories: 'श्रेणियां',
+        lots: 'हार्वेस्ट लॉट',
+        reviews: 'खरीदार समीक्षाएं'
       },
       actions: {
         createVariety: 'किस्म जोड़ें',
         createCrop: 'फसल जोड़ें',
         createCategory: 'श्रेणी जोड़ें',
+        createLot: 'लॉट जोड़ें',
         view: 'देखें',
         edit: 'संपादित करें',
         delete: 'हटाएं',
+        approve: 'स्वीकृत करें',
+        reject: 'अस्वीकार करें',
+        hide: 'छिपाएं',
         cancel: 'रद्द करें',
         saveCreate: 'बनाएं',
         saveUpdate: 'परिवर्तन सहेजें',
@@ -1415,6 +1933,26 @@ export const COPY_DICTIONARY = Object.freeze({
         uploadingImageBtn: 'अपलोड हो रहा है...',
         activeLabel: 'सूची में सक्रिय',
         activeDesc: 'निष्क्रिय आइटम नए मंडी भाव और GRN फ़ॉर्म में नहीं दिखेंगे।',
+        marketplaceDetailsTitle: 'बाज़ार विवरण (विवरण, मूल क्षेत्र और प्रमाणपत्र)',
+        marketplaceDetailsHint: 'मोबाइल खरीदार उत्पाद पृष्ठ के लिए वैकल्पिक विवरण, पैकेजिंग, गैलरी और प्रमाणपत्र।',
+        descriptionEnLabel: 'उत्पाद विवरण (अंग्रेजी)',
+        descriptionEnPlaceholder: 'जैसे निर्यात-गुणवत्ता वाली ताज़ी फसल, समान आकार।',
+        descriptionHiLabel: 'उत्पाद विवरण (हिंदी)',
+        descriptionHiPlaceholder: 'जैसे समान आकार की निर्यात-गुणवत्ता वाली ताज़ी फसल।',
+        originRegionLabel: 'उत्पत्ति क्षेत्र',
+        originRegionPlaceholder: 'जैसे नासिक / करनाल',
+        packagingSpecLabel: 'पैकेजिंग मानक',
+        packagingSpecPlaceholder: 'जैसे 50 किलो जालीदार बोरी',
+        curingLabel: 'छंटाई / क्योरिंग विधि',
+        curingPlaceholder: 'जैसे धूप में सुखाया • मशीन ग्रेड',
+        featuredFarmerLabel: 'प्रमुख किसान / FPO का नाम',
+        featuredFarmerPlaceholder: 'जैसे सह्याद्रि किसान उत्पादक कंपनी',
+        galleryUrlsLabel: 'अतिरिक्त गैलरी फ़ोटो URL (कॉमा या नई पंक्ति से अलग)',
+        galleryUrlsPlaceholder: 'https://.../img1.jpg, https://.../img2.jpg',
+        certificateLabel: 'FSSAI / APMC बैच परीक्षण प्रमाणपत्र',
+        certificateFormats: 'PDF, JPG, PNG, WebP (पब्लिक R2 बकेट)',
+        uploadCertificateBtn: 'प्रमाणपत्र अपलोड करें',
+        replaceCertificateBtn: 'प्रमाणपत्र बदलें',
         validationSummary: 'कृपया हाइलाइट किए गए फ़ील्ड जांचें और पुनः प्रयास करें।',
         validationNameEnRequired: 'अंग्रेजी नाम आवश्यक है।',
         validationNameHiRequired: 'हिंदी नाम आवश्यक है।',
@@ -1424,7 +1962,19 @@ export const COPY_DICTIONARY = Object.freeze({
         validationPerishabilityRequired: 'कृपया नाशवानता वर्गीकरण चुनें।',
         validationBaseUnitRequired: 'कृपया आधार इकाई चुनें।',
         validationConversionPositive: 'सभी इकाई रूपांतरण मान 0 से अधिक संख्या होनी चाहिए।',
-        validationGradeRequired: 'प्रत्येक ग्रेड पंक्ति के लिए अद्वितीय कोड और अंग्रेजी नाम आवश्यक है।'
+        validationGradeRequired: 'प्रत्येक ग्रेड पंक्ति के लिए अद्वितीय कोड और अंग्रेजी नाम आवश्यक है।',
+        validationSpecRequired: 'प्रत्येक फसल पैरामीटर पंक्ति के लिए नाम और मान दोनों आवश्यक हैं।'
+      },
+      specsEditor: {
+        title: 'फसल पैरामीटर और मानक (Specs)',
+        subtitle: 'खरीदार पृष्ठ के लिए फसल-विशिष्ट पैरामीटर जोड़ें (जैसे दाने की लंबाई: 8.3mm+, तेल मात्रा: 42%, आकार ग्रेड: 55mm+)।',
+        addBtn: 'पैरामीटर जोड़ें',
+        labelField: 'पैरामीटर नाम',
+        labelPlaceholder: 'जैसे दाने की लंबाई / तेल मात्रा',
+        valueField: 'मान',
+        valuePlaceholder: 'जैसे 8.3mm+ / 42%',
+        iconField: 'आइकन',
+        emptyNotice: 'अभी कोई कस्टम पैरामीटर नहीं जोड़ा गया है। डिफ़ॉल्ट नमी, शेल्फ़ लाइफ, अशुद्धता और आधार इकाई दिखेंगे।'
       },
       unitEditor: {
         title: 'व्यापार इकाई रूपांतरण',
@@ -1486,9 +2036,156 @@ export const COPY_DICTIONARY = Object.freeze({
         varietyCreated: 'फसल किस्म बनाई गई',
         varietyUpdated: 'फसल किस्म अपडेट की गई',
         varietyDeleted: 'फसल किस्म हटाई गई',
-        imageUploaded: 'फ़ोटो अपलोड किया गया',
-        imageUploadedMsg: 'पब्लिक फ़ोटो R2 पर अपलोड होकर जुड़ गया है।',
+        lotCreated: 'हार्वेस्ट लॉट बनाया गया',
+        lotUpdated: 'हार्वेस्ट लॉट अपडेट किया गया',
+        lotStatusUpdated: 'हार्वेस्ट लॉट स्थिति अपडेट हुई',
+        reviewModerated: 'खरीदार समीक्षा अपडेट हुई',
+        imageUploaded: 'फ़ाइल अपलोड की गई',
+        imageUploadedMsg: 'पब्लिक फ़ाइल R2 पर अपलोड होकर जुड़ गई है।',
         actionFailed: 'कार्रवाई विफल रही'
+      },
+      lots: {
+        createTitle: 'हार्वेस्ट लॉट जोड़ें',
+        editTitle: 'हार्वेस्ट लॉट संपादित करें',
+        desc: 'ग्रेड, नमी % और लाइव थोक मूल्य के साथ किसान या हब लॉट दर्ज करें।',
+        allStatuses: 'सभी लॉट स्थितियां',
+        allHubs: 'सभी केटीसी हब',
+        searchPlaceholder: 'लॉट कोड, किसान, किस्म या हब खोजें...',
+        emptyTitle: 'कोई हार्वेस्ट लॉट नहीं मिला',
+        emptyDesc: 'किसान या हब लॉट जोड़ें ताकि खरीदार स्थानीय लॉट की तुलना कर सकें।',
+        columns: {
+          lotCode: 'लॉट कोड व किसान',
+          varietyHub: 'किस्म व हब',
+          gradeQty: 'ग्रेड व उपलब्ध मात्रा',
+          pricing: 'लॉट दर / बेंचमार्क',
+          moisture: 'नमी %',
+          status: 'स्वीकृति',
+          actions: 'कार्रवाई'
+        },
+        fields: {
+          varietyLabel: 'फसल किस्म',
+          varietyPlaceholder: 'फसल किस्म चुनें',
+          hubLabel: 'केटीसी हब',
+          hubPlaceholder: 'सक्रिय हब चुनें',
+          lotCodeLabel: 'लॉट कोड (वैकल्पिक)',
+          lotCodePlaceholder: 'खाली छोड़ने पर स्वतः बनेगा (उदा. #NSK-4821)',
+          farmerNameLabel: 'किसान / FPO का नाम',
+          farmerNamePlaceholder: 'उदा. रामेश्वर पाटिल (पाटिल एग्रो)',
+          gradeCodeLabel: 'ग्रेड कोड',
+          gradeCodePlaceholder: 'उदा. GRADE_A',
+          unitLabel: 'व्यापार इकाई',
+          availableQtyLabel: 'उपलब्ध मात्रा',
+          pricePerUnitLabel: 'लॉट दर (₹ / इकाई)',
+          strikePriceLabel: 'बेंचमार्क दर (₹, वैकल्पिक)',
+          moistureLabel: 'मापी गई नमी (%)',
+          verifiedLabel: 'सत्यापित फार्मगेट लॉट',
+          verifiedDesc: 'खरीदार उत्पाद पृष्ठ पर सत्यापित बैज दिखाएं।'
+        },
+        statuses: {
+          PENDING: 'अनुमोदन लंबित',
+          APPROVED: 'स्वीकृत',
+          REJECTED: 'अस्वीकृत',
+          ARCHIVED: 'संग्रहीत'
+        },
+        rejectModalTitle: 'हार्वेस्ट लॉट अस्वीकार करें',
+        rejectReasonLabel: 'अस्वीकृति का कारण',
+        rejectReasonPlaceholder: 'बताएं कि यह लॉट क्यों अस्वीकार किया जा रहा है...'
+      },
+      reviews: {
+        allStatuses: 'सभी समीक्षा स्थितियां',
+        allRatings: 'सभी रेटिंग',
+        searchPlaceholder: 'समीक्षा, खरीदार या किस्म खोजें...',
+        emptyTitle: 'कोई खरीदार समीक्षा नहीं मिली',
+        emptyDesc: 'थोक खरीदारों की लॉट रेटिंग और समीक्षाएं मॉडरेशन के लिए यहां दिखेंगी।',
+        columns: {
+          buyer: 'खरीदार व व्यवसाय',
+          variety: 'किस्म / लॉट',
+          rating: 'रेटिंग व टैग',
+          comment: 'टिप्पणी',
+          status: 'स्थिति',
+          actions: 'मॉडरेशन'
+        },
+        statuses: {
+          PENDING: 'समीक्षा लंबित',
+          APPROVED: 'स्वीकृत',
+          HIDDEN: 'छिपाई गई'
+        },
+        verifiedBuyerBadge: 'सत्यापित खरीदार',
+        repeatBuyerBadge: 'दोहराने वाला खरीदार'
+      }
+    },
+    farmers: {
+      eyebrow: 'किसान नेटवर्क एवं अनुपालन',
+      title: 'किसान ई-केवाईसी सत्यापन',
+      subtitle: 'किसान की फोटो, मास्क्ड आधार विवरण, खेत के जीपीएस स्थान, आवंटित केटीएस हब और बैंक खाते की समीक्षा करें।',
+      refresh: 'रिफ्रेश करें',
+      clearFilters: 'फ़िल्टर हटाएं',
+      searchPlaceholder: 'किसान का नाम, फोन, गांव, जिला या पिनकोड खोजें...',
+      allStatuses: 'सभी केवाईसी स्थितियां',
+      allHubs: 'सभी आवंटित हब',
+      emptyTitle: 'कोई किसान नहीं मिला',
+      emptyDesc: 'पंजीकृत किसानों के ई-केवाईसी आवेदन सत्यापन के लिए यहां दिखेंगे।',
+      stats: {
+        total: 'कुल किसान (पृष्ठ)',
+        pending: 'सत्यापन लंबित',
+        verified: 'सत्यापित',
+        rejected: 'अस्वीकृत'
+      },
+      statuses: {
+        PENDING: 'सत्यापन लंबित',
+        VERIFIED: 'सत्यापित',
+        REJECTED: 'अस्वीकृत'
+      },
+      onboardingSteps: {
+        NOT_STARTED: 'शुरू नहीं',
+        IDENTITY: 'पहचान',
+        LOCATION: 'खेत व फसल',
+        COMPLETED: 'पूर्ण जमा'
+      },
+      columns: {
+        farmer: 'किसान व संपर्क',
+        location: 'गांव व जिला',
+        aadhaar: 'आधार व बैंक',
+        assignedHub: 'आवंटित हब',
+        kycStatus: 'ई-केवाईसी स्थिति',
+        actions: 'कार्रवाई'
+      },
+      actions: {
+        review: 'केवाईसी देखें',
+        approve: 'केवाईसी स्वीकृत करें',
+        reject: 'केवाईसी अस्वीकार करें',
+        verifiedPill: 'ई-केवाईसी सत्यापित',
+        updateHub: 'हब आवंटन अपडेट करें',
+        cancel: 'रद्द करें',
+        confirmReject: 'अस्वीकृति की पुष्टि करें'
+      },
+      detail: {
+        title: 'किसान ई-केवाईसी विवरण',
+        identityTitle: 'पहचान और आधार',
+        locationTitle: 'खेत का स्थान और फसलें',
+        bankTitle: 'भुगतान बैंक खाता',
+        reviewTitle: 'सत्यापन और हब आवंटन',
+        assignHubLabel: 'केटीएस हब आवंटित करें',
+        assignHubPlaceholder: 'सक्रिय केटीएस हब चुनें (वैकल्पिक)',
+        noHubAssigned: 'अभी कोई हब आवंटित नहीं',
+        noAadhaar: 'आधार विवरण अभी जमा नहीं किया गया',
+        noBank: 'बैंक खाता अभी जमा नहीं किया गया',
+        gpsLabel: 'जीपीएस निर्देशांक',
+        landSizeLabel: 'भूमि क्षेत्रफल',
+        acresSuffix: 'एकड़',
+        primaryCropsLabel: 'मुख्य फसलें',
+        rejectionReasonLabel: 'अस्वीकृति का कारण',
+        rejectionReasonPlaceholder: 'बताएं कि केवाईसी क्यों अस्वीकार की जा रही है...',
+        rejectionReasonRequired: 'कृपया किसान के लिए अस्वीकृति का कारण दर्ज करें।',
+        readOnlyNotice: 'हब प्रबंधकों को अपने हब से जुड़े किसान केवाईसी प्रोफाइल देखने की अनुमति है।',
+        reviewedAtLabel: 'अंतिम समीक्षा'
+      },
+      toasts: {
+        approvedTitle: 'किसान ई-केवाईसी स्वीकृत',
+        approvedMessage: 'किसान अब सप्लाई टोकन बुक करने और भुगतान पाने के लिए सत्यापित है।',
+        rejectedTitle: 'किसान ई-केवाईसी अस्वीकृत',
+        rejectedMessage: 'किसान को विवरण सुधारकर पुनः जमा करने की सूचना भेजी गई है।',
+        actionFailedTitle: 'केवाईसी कार्रवाई विफल'
       }
     },
     pricing: {
@@ -1654,6 +2351,241 @@ export const COPY_DICTIONARY = Object.freeze({
         bulkSavedTitle: 'थोक दरें सहेजी गईं',
         bulkSavedMessage: 'दैनिक दर बैच सफलतापूर्वक संसाधित हुआ।',
         actionFailedTitle: 'मूल्य कार्रवाई विफल'
+      }
+    },
+    intake: {
+      eyebrow: 'हब संचालन एवं खरीद',
+      title: 'धर्मकांटा तौल व जीआरएन',
+      subtitle: 'आने वाले किसान टोकन सत्यापित करें, धर्मकांटा तौल दर्ज करें, जीआरएन जारी करें और मार्केटप्लेस स्टॉक अपडेट करें।',
+      refresh: 'रिफ्रेश करें',
+      clearFilters: 'फ़िल्टर हटाएं',
+      tabs: {
+        tokens: 'आने वाले सप्लाई टोकन',
+        grns: 'जारी किए गए जीआरएन'
+      },
+      searchPlaceholder: 'टोकन #, जीआरएन #, किसान, फोन या वाहन नंबर खोजें...',
+      allHubs: 'सभी केटीसी हब',
+      allStatuses: 'सभी टोकन स्थितियां',
+      allPayments: 'सभी भुगतान स्थितियां',
+      emptyTokensTitle: 'कोई सप्लाई टोकन नहीं मिला',
+      emptyTokensDesc: 'तौल के लिए प्रतीक्षारत किसान टोकन यहां दिखेंगे।',
+      emptyGrnsTitle: 'अभी कोई जीआरएन जारी नहीं हुआ',
+      emptyGrnsDesc: 'पूर्ण तौल और जारी जीआरएन रसीदें यहां दिखेंगी।',
+      tokenStatuses: {
+        BOOKED: 'बुक / प्रतीक्षारत',
+        ARRIVED: 'गेट पर पहुंचा',
+        WEIGHED: 'तौल पूर्ण',
+        GRN_ISSUED: 'पूर्ण (जीआरएन जारी)',
+        COMPLETED: 'पूर्ण (जीआरएन जारी)',
+        CANCELLED: 'रद्द',
+        EXPIRED: 'समय समाप्त',
+        NO_SHOW: 'अनुपस्थित'
+      },
+      paymentStatuses: {
+        UNPAID: 'अवैतनिक / एस्क्रो',
+        PARTIALLY_PAID: 'आंशिक भुगतान',
+        PAID: 'भुगतान पूर्ण'
+      },
+      columns: {
+        token: 'टोकन व समय',
+        farmer: 'किसान व वाहन',
+        crop: 'फसल व ग्रेड',
+        estimate: 'अनुमानित मात्रा व दर',
+        hub: 'हब',
+        status: 'स्थिति',
+        actions: 'कार्रवाई',
+        grn: 'जीआरएन व टोकन #',
+        netWeight: 'शुद्ध देय वजन',
+        netPayable: 'देय राशि व भुगतान'
+      },
+      actions: {
+        weighGrn: 'तौल व जीआरएन बनाएं',
+        grnIssued: 'जीआरएन जारी',
+        cancel: 'रद्द करें',
+        issueGrnSubmit: 'तौल दर्ज कर जीआरएन जारी करें'
+      },
+      drawer: {
+        title: 'धर्मकांटा तौल व जीआरएन जारी करें',
+        subtitlePrefix: 'सप्लाई टोकन',
+        grossWeightLabel: 'सकल वजन (किग्रा)',
+        tareWeightLabel: 'टेयर / खाली वाहन वजन (किग्रा)',
+        moistureLabel: 'नमी (%)',
+        moistureDedLabel: 'नमी कटौती (किग्रा)',
+        foreignDedLabel: 'कचरा / मिलावट कटौती (किग्रा)',
+        gradeLabel: 'सत्यापित ग्रेड',
+        extraDedLabel: 'अतिरिक्त गुणवत्ता कटौती (₹)',
+        notesLabel: 'तौल ऑपरेटर टिप्पणी',
+        notesPlaceholder: 'वैकल्पिक टिप्पणी...',
+        previewTitle: 'लाइव जीआरएन भुगतान पूर्वावलोकन',
+        netWeightLabel: 'शुद्ध उतरा वजन',
+        billableLabel: 'शुद्ध देय वजन',
+        grossPayableLabel: 'सकल मूल्य',
+        deductionsTotalLabel: 'कुल कटौती',
+        netPayableLabel: 'किसान को शुद्ध देय राशि',
+        autoStockHint: 'तौल की पुष्टि करने पर जीआरएन जारी होता है, हब इन्वेंटरी और खरीदार हार्वेस्ट लॉट स्टॉक जुड़ता है, तथा किसान भुगतान कतारबद्ध हो जाता है।'
+      },
+      toasts: {
+        issuedTitle: 'जीआरएन जारी व स्टॉक अपडेट',
+        issuedPrefix: 'जीआरएन बनाया गया:',
+        actionFailedTitle: 'तौल प्रक्रिया विफल'
+      }
+    },
+    payouts: {
+      eyebrow: 'किसान एस्क्रो एवं भुगतान',
+      title: 'वित्त एवं किसान भुगतान',
+      subtitle: 'जीआरएन आधारित किसान भुगतानों की समीक्षा करें और बैंक UTR / UPI संदर्भ के साथ एस्क्रो राशि निपटाएं।',
+      refresh: 'रिफ्रेश करें',
+      clearFilters: 'फ़िल्टर हटाएं',
+      searchPlaceholder: 'पेआउट #, जीआरएन #, किसान का नाम या UTR खोजें...',
+      allStatuses: 'सभी भुगतान स्थितियां',
+      allHubs: 'सभी केटीसी हब',
+      emptyTitle: 'कोई भुगतान रिकॉर्ड नहीं मिला',
+      emptyDesc: 'जीआरएन जारी होने के बाद बने किसान भुगतान यहां दिखेंगे।',
+      stats: {
+        pendingEscrow: 'लंबित एस्क्रो राशि',
+        settledTotal: 'निपटान कुल राशि',
+        pendingCount: 'निपटान लंबित',
+        settledCount: 'सफल भुगतान'
+      },
+      statuses: {
+        INITIATED: 'लंबित एस्क्रो',
+        PROCESSING: 'प्रक्रियाधीन',
+        SUCCESS: 'निपटान पूर्ण',
+        FAILED: 'विफल'
+      },
+      methods: {
+        BANK_TRANSFER: 'बैंक ट्रांसफर (NEFT / IMPS)',
+        MANUAL_UPI: 'यूपीआई ट्रांसफर',
+        CASH: 'हब नकद काउंटर',
+        GATEWAY: 'गेटवे'
+      },
+      columns: {
+        payout: 'पेआउट व जीआरएन #',
+        farmer: 'किसान व बैंक',
+        cropWeight: 'फसल व देय वजन',
+        amount: 'देय राशि',
+        utr: 'माध्यम व UTR',
+        status: 'स्थिति',
+        actions: 'निपटान'
+      },
+      actions: {
+        settle: 'भुगतान निपटाएं',
+        settled: 'निपटान पूर्ण',
+        viewReceipt: 'रसीद देखें',
+        cancel: 'रद्द करें',
+        confirmSettle: 'भुगतान की पुष्टि करें'
+      },
+      modal: {
+        title: 'किसान भुगतान निपटाएं',
+        amountLabel: 'निपटान राशि (₹)',
+        amountInvalid: 'लंबित राशि तक एक मान्य भुगतान राशि दर्ज करें।',
+        remainingPrefix: 'इस भुगतान के बाद शेष राशि:',
+        remainingSuffix: '(अगला लंबित पेआउट बनेगा)',
+        methodLabel: 'भुगतान माध्यम',
+        utrLabel: 'UTR / बैंक संदर्भ संख्या',
+        utrPlaceholder: 'उदा. SBIN261128492014',
+        cashRefLabel: 'नकद वाउचर / रसीद संख्या (वैकल्पिक)',
+        cashRefPlaceholder: 'वैकल्पिक वाउचर या रसीद नंबर...',
+        utrRequired: 'कृपया कम से कम 4 अक्षरों का मान्य UTR / संदर्भ नंबर दर्ज करें।',
+        receiptLabel: 'भुगतान प्रमाण / वाउचर फोटो',
+        receiptOptional: 'वैकल्पिक',
+        receiptUpload: 'रसीद अपलोड करें',
+        receiptReplace: 'बदलें',
+        receiptPreview: 'पूर्वावलोकन',
+        receiptUploading: 'अपलोड हो रहा है...',
+        notesLabel: 'भुगतान टिप्पणी (वैकल्पिक)',
+        notesPlaceholder: 'IMPS बैच, नकद वाउचर या अन्य विवरण...'
+      },
+      toasts: {
+        settledTitle: 'किसान भुगतान पूर्ण',
+        settledMessage: 'जीआरएन को भुगतान पूर्ण चिह्नित किया गया और किसान को सूचित किया गया।',
+        partialSettledMessage: 'आंशिक भुगतान दर्ज किया गया और शेष राशि के लिए अगला पेआउट बनाया गया।',
+        actionFailedTitle: 'भुगतान निपटान विफल'
+      }
+    },
+    orders: {
+      eyebrow: 'थोक पूर्ति एवं डिस्पैच',
+      title: 'ऑर्डर रूटिंग व डिस्पैच',
+      subtitle: 'आने वाले खरीदार थोक ऑर्डर सत्यापित करें, पैकिंग व वाहन विवरण दर्ज करें और डिलीवरी ट्रैक करें।',
+      refresh: 'रिफ्रेश करें',
+      clearFilters: 'फ़िल्टर हटाएं',
+      searchPlaceholder: 'ऑर्डर #, खरीदार नाम, फोन या फसल खोजें...',
+      allStatuses: 'सभी ऑर्डर स्थितियां',
+      allHubs: 'सभी केटीसी हब',
+      emptyTitle: 'कोई थोक ऑर्डर नहीं मिला',
+      emptyDesc: 'ऐप से दिए गए थोक खरीदार ऑर्डर पुष्टि और डिस्पैच के लिए यहां दिखेंगे।',
+      stats: {
+        activeOrders: 'सक्रिय ऑर्डर',
+        awaitingConfirm: 'नए / लंबित',
+        inTransit: 'डिलीवरी में',
+        deliveredTotal: 'पूर्ण डिलीवरी'
+      },
+      statuses: {
+        PLACED: 'दर्ज',
+        CONFIRMED: 'पुष्ट',
+        PACKED: 'पैक किया गया',
+        OUT_FOR_DELIVERY: 'डिलीवरी के लिए रवाना',
+        DELIVERED: 'डिलीवर हुआ',
+        CANCELLED: 'रद्द',
+        RETURNED: 'वापस'
+      },
+      fulfillment: {
+        KTC_DELIVERY: 'केटीसी डिलीवरी',
+        SELF_PICKUP: 'स्वयं पिकअप'
+      },
+      paymentStatuses: {
+        PENDING: 'लंबित',
+        COLLECTED: 'प्राप्त',
+        FAILED: 'विफल',
+        REFUNDED: 'वापस'
+      },
+      columns: {
+        order: 'ऑर्डर # व दिनांक',
+        buyer: 'खरीदार व डिलीवरी',
+        items: 'फसल लॉट',
+        total: 'कुल राशि',
+        hub: 'हब',
+        status: 'स्थिति',
+        actions: 'कार्रवाई'
+      },
+      actions: {
+        viewOrder: 'प्रबंधित करें',
+        confirmOrder: 'ऑर्डर पुष्ट करें',
+        markPacked: 'पैक चिह्नित करें',
+        dispatchOrder: 'वाहन रवाना करें',
+        markDelivered: 'डिलीवर चिह्नित करें',
+        cancelOrder: 'ऑर्डर रद्द करें',
+        confirmCancel: 'रद्द की पुष्टि करें',
+        close: 'बंद करें'
+      },
+      drawer: {
+        title: 'थोक ऑर्डर विवरण',
+        buyerSection: 'खरीदार एवं डिलीवरी पता',
+        hubSection: 'पूर्ति हब',
+        itemsSection: 'ऑर्डर की गई फसलें',
+        chargesSection: 'बिल विवरण',
+        dispatchSection: 'डिस्पैच व वाहन जानकारी',
+        dispatchHint: 'डिलीवरी के लिए रवाना करने पर आरक्षित हब स्टॉक एक बार कटता है और खरीदार को सूचना जाती है।',
+        cancelHint: 'रद्द करने पर आरक्षित हब स्टॉक वापस उपलब्ध स्टॉक में जुड़ जाता है।',
+        vehicleLabel: 'वाहन नंबर',
+        vehiclePlaceholder: 'उदा. HR-55-AB-4412',
+        driverNameLabel: 'ड्राइवर / कैरियर नाम',
+        driverNamePlaceholder: 'उदा. रमेश यादव',
+        driverPhoneLabel: 'ड्राइवर फोन',
+        driverPhonePlaceholder: '+91 98XXXXXXXX',
+        notesLabel: 'डिस्पैच / ऑपरेटर टिप्पणी',
+        notesPlaceholder: 'गेट पास या रूट निर्देश...',
+        cancelReasonLabel: 'रद्द करने का कारण',
+        cancelReasonPlaceholder: 'ऑर्डर रद्द करने का कारण...',
+        markPaidLabel: 'डिलीवरी पर भुगतान प्राप्त चिह्नित करें',
+        subtotalLabel: 'फसल उप-योग',
+        savingsLabel: 'थोक छूट बचत',
+        totalLabel: 'कुल देय राशि'
+      },
+      toasts: {
+        updatedTitle: 'ऑर्डर स्थिति अपडेट',
+        updatedMessage: 'ऑर्डर स्थिति अपडेट की गई और खरीदार को सूचित किया गया।',
+        actionFailedTitle: 'ऑर्डर अपडेट विफल'
       }
     }
   }

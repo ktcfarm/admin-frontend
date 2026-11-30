@@ -120,6 +120,63 @@ export const catalogApi = {
   deleteVariety: async (id) => {
     const res = await httpClient.delete(`/catalog/varieties/${id}`);
     return res?.data ?? res;
+  },
+
+  listLots: async (params = {}) => {
+    const res = await httpClient.get('/lots', { params });
+    const data = res?.data ?? res;
+    return {
+      items: data?.items ?? [],
+      meta: data?.meta ?? {
+        page: params.page || 1,
+        limit: params.limit || 10,
+        total: 0,
+        totalPages: 1
+      }
+    };
+  },
+
+  createLot: async (payload) => {
+    const res = await httpClient.post('/lots', payload);
+    return res?.data ?? res;
+  },
+
+  updateLot: async (id, payload) => {
+    const res = await httpClient.patch(`/lots/${id}`, payload);
+    return res?.data ?? res;
+  },
+
+  updateLotStatus: async (id, payload) => {
+    const res = await httpClient.patch(`/lots/${id}/status`, payload);
+    return res?.data ?? res;
+  },
+
+  listReviews: async (params = {}) => {
+    const res = await httpClient.get('/reviews', { params });
+    const data = res?.data ?? res;
+    return {
+      items: data?.items ?? [],
+      meta: data?.meta ?? {
+        page: params.page || 1,
+        limit: params.limit || 10,
+        total: 0,
+        totalPages: 1
+      }
+    };
+  },
+
+  moderateReview: async (id, payload) => {
+    const res = await httpClient.patch(`/reviews/${id}/moderate`, payload);
+    return res?.data ?? res;
+  },
+
+  listHubOptions: async () => {
+    const res = await httpClient.get('/hubs', {
+      params: { page: 1, limit: 100, isActive: 'true' }
+    });
+    return {
+      items: res?.data ?? []
+    };
   }
 };
 

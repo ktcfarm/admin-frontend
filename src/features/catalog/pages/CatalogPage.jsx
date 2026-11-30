@@ -30,7 +30,14 @@ import { cn } from '../../../shared/utils/cn.js';
 import { CatalogDetailSlideOver } from '../components/CatalogDetailSlideOver.jsx';
 import { CategoryFormDrawer } from '../components/CategoryFormDrawer.jsx';
 import { CropFormDrawer } from '../components/CropFormDrawer.jsx';
+import { HarvestLotDrawer } from '../components/HarvestLotDrawer.jsx';
+import { RejectLotModal } from '../components/RejectLotModal.jsx';
+import {
+  buildLotColumns,
+  buildReviewColumns
+} from '../components/LotsReviewsHelpers.jsx';
 import { VarietyFormDrawer } from '../components/VarietyFormDrawer.jsx';
+import { usePermission } from '../../../core/rbac/usePermission.js';
 import {
   BASE_UNITS,
   PERISHABILITY_BADGE_VARIANT,
@@ -43,6 +50,9 @@ import {
   useCategoryOptions,
   useCropOptions,
   useCropsList,
+  useHubOptions,
+  useLotsList,
+  useReviewsList,
   useVarietiesList
 } from '../hooks/useCatalog.js';
 
@@ -54,18 +64,41 @@ export function CatalogPage() {
   const { params, setParam, setParams, resetParams, pageSizeOptions } =
     useCatalogUrlState();
 
-  const activeTab = ['varieties', 'crops', 'categories'].includes(params.tab)
-    ? params.tab
-    : 'varieties';
+  const canViewLots = usePermission(ACTIONS.HARVEST_LOT.VIEW);
+  const canViewReviews = usePermission(ACTIONS.REVIEW.VIEW);
+
+  const validTabs = useMemo(
+    () => [
+      'varieties',
+      'crops',
+      'categories',
+      ...(canViewLots ? ['lots'] : []),
+      ...(canViewReviews ? ['reviews'] : [])
+    ],
+    [canViewLots, canViewReviews]
+  );
+
+  const activeTab = validTabs.includes(params.tab) ? params.tab : 'varieties';
 
   const varietiesQuery = useVarietiesList(params, activeTab === 'varieties');
   const cropsQuery = useCropsList(params, activeTab === 'crops');
   const categoriesQuery = useCategoriesList(params, activeTab === 'categories');
+  const lotsQuery = useLotsList(params, activeTab === 'lots');
+  const reviewsQuery = useReviewsList(params, activeTab === 'reviews');
 
-  const categoryOptionsQuery = useCategoryOptions(activeTab !== 'categories');
+  const categoryOptionsQuery = useCategoryOptions(
+    activeTab === 'varieties' || activeTab === 'crops'
+  );
   const cropOptionsQuery = useCropOptions(activeTab === 'varieties');
+  const hubOptionsQuery = useHubOptions(activeTab === 'lots');
 
-  const { deleteCategory, deleteCrop, deleteVariety } = useCatalogMutations();
+  const {
+    deleteCategory,
+    deleteCrop,
+    deleteVariety,
+    updateLotStatus,
+    moderateReview
+  } = useCatalogMutations();
 
   const [categoryDrawerOpen, setCategoryDrawerOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState(null);
@@ -73,6 +106,9 @@ export function CatalogPage() {
   const [editingCrop, setEditingCrop] = useState(null);
   const [varietyDrawerOpen, setVarietyDrawerOpen] = useState(false);
   const [editingVariety, setEditingVariety] = useState(null);
+  const [lotDrawerOpen, setLotDrawerOpen] = useState(false);
+  const [editingLot, setEditingLot] = useState(null);
+  const [rejectingLot, setRejectingLot] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const activeQuery =
@@ -80,7 +116,11 @@ export function CatalogPage() {
       ? varietiesQuery
       : activeTab === 'crops'
         ? cropsQuery
-        : categoriesQuery;
+        : activeTab === 'categories'
+          ? categoriesQuery
+          : activeTab === 'lots'
+            ? lotsQuery
+            : reviewsQuery;
 
   const items = useMemo(
     () => activeQuery.data?.items ?? [],
@@ -168,6 +208,9 @@ export function CatalogPage() {
     params.search ||
       params.categoryId ||
       params.cropId ||
+      params.hubId ||
+      (params.approvalStatus && params.approvalStatus !== 'all') ||
+      (params.moderationStatus && params.moderationStatus !== 'all') ||
       params.baseUnit !== 'all' ||
       params.perishability !== 'all' ||
       params.grade ||
@@ -181,6 +224,9 @@ export function CatalogPage() {
     } else if (activeTab === 'crops') {
       setEditingCrop(null);
       setCropDrawerOpen(true);
+    } else if (activeTab === 'lots') {
+      setEditingLot(null);
+      setLotDrawerOpen(true);
     } else {
       setEditingVariety(null);
       setVarietyDrawerOpen(true);
@@ -195,6 +241,9 @@ export function CatalogPage() {
       } else if (activeTab === 'crops') {
         setEditingCrop(row);
         setCropDrawerOpen(true);
+      } else if (activeTab === 'lots') {
+        setEditingLot(row);
+        setLotDrawerOpen(true);
       } else {
         setEditingVariety(row);
         setVarietyDrawerOpen(true);
@@ -205,9 +254,10 @@ export function CatalogPage() {
 
   const handleOpenDetail = useCallback(
     (row) => {
+      if (activeTab === 'lots' || activeTab === 'reviews') return;
       setParam('detailId', row.id, { resetPage: false });
     },
-    [setParam]
+    [activeTab, setParam]
   );
 
   const handleCloseDetail = useCallback(() => {
@@ -240,6 +290,9 @@ export function CatalogPage() {
       detailId: '',
       categoryId: '',
       cropId: '',
+      hubId: '',
+      approvalStatus: 'all',
+      moderationStatus: 'all',
       grade: '',
       sortBy: nextTab === 'categories' ? 'displayOrder' : 'name',
       sortOrder: 'asc'
@@ -651,40 +704,128 @@ export function CatalogPage() {
     [catalogCopy, actionsCopy, handleOpenDetail, handleOpenEdit]
   );
 
+  const lotColumns = useMemo(
+    () =>
+      buildLotColumns({
+        lotsCopy: catalogCopy.lots,
+        actionsCopy,
+        onEditLot: (row) => {
+          setEditingLot(row);
+          setLotDrawerOpen(true);
+        },
+        onApproveLot: (row) =>
+          updateLotStatus.mutate({
+            id: row.id,
+            payload: { approvalStatus: 'APPROVED' }
+          }),
+        onOpenRejectModal: (row) => setRejectingLot(row),
+        isUpdatingStatus: updateLotStatus.isPending
+      }),
+    [catalogCopy.lots, actionsCopy, updateLotStatus]
+  );
+
+  const reviewColumns = useMemo(
+    () =>
+      buildReviewColumns({
+        reviewsCopy: catalogCopy.reviews,
+        actionsCopy,
+        onModerateReview: (row, moderationStatus) =>
+          moderateReview.mutate({
+            id: row.id,
+            payload: { moderationStatus }
+          }),
+        isModerating: moderateReview.isPending
+      }),
+    [catalogCopy.reviews, actionsCopy, moderateReview]
+  );
+
   const activeColumns =
     activeTab === 'varieties'
       ? varietyColumns
       : activeTab === 'crops'
         ? cropColumns
-        : categoryColumns;
+        : activeTab === 'categories'
+          ? categoryColumns
+          : activeTab === 'lots'
+            ? lotColumns
+            : reviewColumns;
 
   const createLabel =
     activeTab === 'categories'
       ? actionsCopy.createCategory
       : activeTab === 'crops'
         ? actionsCopy.createCrop
-        : actionsCopy.createVariety;
+        : activeTab === 'lots'
+          ? actionsCopy.createLot
+          : actionsCopy.createVariety;
 
   const searchPlaceholder =
     activeTab === 'categories'
       ? catalogCopy.filters.searchCategories
       : activeTab === 'crops'
         ? catalogCopy.filters.searchCrops
-        : catalogCopy.filters.searchVarieties;
+        : activeTab === 'lots'
+          ? catalogCopy.lots.searchPlaceholder
+          : activeTab === 'reviews'
+            ? catalogCopy.reviews.searchPlaceholder
+            : catalogCopy.filters.searchVarieties;
 
   const emptyTitle =
     activeTab === 'categories'
       ? catalogCopy.empty.categoriesTitle
       : activeTab === 'crops'
         ? catalogCopy.empty.cropsTitle
-        : catalogCopy.empty.varietiesTitle;
+        : activeTab === 'lots'
+          ? catalogCopy.lots.emptyTitle
+          : activeTab === 'reviews'
+            ? catalogCopy.reviews.emptyTitle
+            : catalogCopy.empty.varietiesTitle;
 
   const emptyDescription =
     activeTab === 'categories'
       ? catalogCopy.empty.categoriesDesc
       : activeTab === 'crops'
         ? catalogCopy.empty.cropsDesc
-        : catalogCopy.empty.varietiesDesc;
+        : activeTab === 'lots'
+          ? catalogCopy.lots.emptyDesc
+          : activeTab === 'reviews'
+            ? catalogCopy.reviews.emptyDesc
+            : catalogCopy.empty.varietiesDesc;
+
+  const hubFilterOptions = useMemo(
+    () => [
+      { value: '', label: catalogCopy.lots.allHubs },
+      ...(hubOptionsQuery.data?.items || []).map((h) => ({
+        value: h.id,
+        label: `${h.code} — ${h.name}`
+      }))
+    ],
+    [hubOptionsQuery.data?.items, catalogCopy.lots.allHubs]
+  );
+
+  const lotStatusFilterOptions = useMemo(
+    () => [
+      { value: 'all', label: catalogCopy.lots.allStatuses },
+      { value: 'PENDING', label: catalogCopy.lots.statuses.PENDING },
+      { value: 'APPROVED', label: catalogCopy.lots.statuses.APPROVED },
+      { value: 'REJECTED', label: catalogCopy.lots.statuses.REJECTED },
+      { value: 'ARCHIVED', label: catalogCopy.lots.statuses.ARCHIVED }
+    ],
+    [catalogCopy.lots]
+  );
+
+  const reviewStatusFilterOptions = useMemo(
+    () => [
+      { value: 'all', label: catalogCopy.reviews.allStatuses },
+      { value: 'PENDING', label: catalogCopy.reviews.statuses.PENDING },
+      { value: 'APPROVED', label: catalogCopy.reviews.statuses.APPROVED },
+      { value: 'HIDDEN', label: catalogCopy.reviews.statuses.HIDDEN }
+    ],
+    [catalogCopy.reviews]
+  );
+
+  const createActionPermission =
+    activeTab === 'lots' ? ACTIONS.HARVEST_LOT.CREATE : ACTIONS.CROP.CREATE;
 
   const isDeleting =
     deleteCategory.isPending || deleteCrop.isPending || deleteVariety.isPending;
@@ -706,11 +847,13 @@ export function CatalogPage() {
             >
               {catalogCopy.refresh}
             </Button>
-            <Can action={ACTIONS.CROP.CREATE}>
-              <Button size="md" leftIcon={Plus} onClick={handleOpenCreate}>
-                {createLabel}
-              </Button>
-            </Can>
+            {activeTab !== 'reviews' && (
+              <Can action={createActionPermission}>
+                <Button size="md" leftIcon={Plus} onClick={handleOpenCreate}>
+                  {createLabel}
+                </Button>
+              </Can>
+            )}
           </div>
         }
       />
@@ -738,11 +881,17 @@ export function CatalogPage() {
 
       <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3">
-          <div className="inline-flex rounded-lg bg-gray-100 p-1 gap-1">
+          <div className="inline-flex flex-wrap rounded-lg bg-gray-100 p-1 gap-1">
             {[
               { key: 'varieties', label: catalogCopy.tabs.varieties },
               { key: 'crops', label: catalogCopy.tabs.crops },
-              { key: 'categories', label: catalogCopy.tabs.categories }
+              { key: 'categories', label: catalogCopy.tabs.categories },
+              ...(canViewLots
+                ? [{ key: 'lots', label: catalogCopy.tabs.lots }]
+                : []),
+              ...(canViewReviews
+                ? [{ key: 'reviews', label: catalogCopy.tabs.reviews }]
+                : [])
             ].map((tabItem) => (
               <Button
                 key={tabItem.key}
@@ -781,7 +930,7 @@ export function CatalogPage() {
             />
           </div>
 
-          {activeTab !== 'categories' && (
+          {(activeTab === 'varieties' || activeTab === 'crops') && (
             <Select
               options={categoryFilterOptions}
               value={params.categoryId}
@@ -799,7 +948,7 @@ export function CatalogPage() {
             />
           )}
 
-          {activeTab !== 'categories' && (
+          {(activeTab === 'varieties' || activeTab === 'crops') && (
             <Select
               options={perishabilityFilterOptions}
               value={params.perishability}
@@ -807,7 +956,7 @@ export function CatalogPage() {
             />
           )}
 
-          {activeTab !== 'categories' && (
+          {(activeTab === 'varieties' || activeTab === 'crops') && (
             <Select
               options={baseUnitFilterOptions}
               value={params.baseUnit}
@@ -823,11 +972,42 @@ export function CatalogPage() {
             />
           )}
 
-          <Select
-            options={statusFilterOptions}
-            value={params.isActive}
-            onChange={(e) => setParam('isActive', e?.target?.value ?? '')}
-          />
+          {(activeTab === 'varieties' ||
+            activeTab === 'crops' ||
+            activeTab === 'categories') && (
+            <Select
+              options={statusFilterOptions}
+              value={params.isActive}
+              onChange={(e) => setParam('isActive', e?.target?.value ?? '')}
+            />
+          )}
+
+          {activeTab === 'lots' && (
+            <>
+              <Select
+                options={hubFilterOptions}
+                value={params.hubId}
+                onChange={(e) => setParam('hubId', e?.target?.value ?? '')}
+              />
+              <Select
+                options={lotStatusFilterOptions}
+                value={params.approvalStatus}
+                onChange={(e) =>
+                  setParam('approvalStatus', e?.target?.value ?? 'all')
+                }
+              />
+            </>
+          )}
+
+          {activeTab === 'reviews' && (
+            <Select
+              options={reviewStatusFilterOptions}
+              value={params.moderationStatus}
+              onChange={(e) =>
+                setParam('moderationStatus', e?.target?.value ?? 'all')
+              }
+            />
+          )}
         </div>
       </div>
 
@@ -881,16 +1061,46 @@ export function CatalogPage() {
         />
       )}
 
-      <CatalogDetailSlideOver
-        tab={activeTab}
-        detailId={params.detailId}
-        onClose={handleCloseDetail}
-        onEdit={(item) => {
-          handleCloseDetail();
-          handleOpenEdit(item);
-        }}
-        onDelete={(item) => setDeleteTarget(item)}
-      />
+      {lotDrawerOpen && (
+        <HarvestLotDrawer
+          key={editingLot?.id || 'create-lot'}
+          isOpen={lotDrawerOpen}
+          onClose={() => setLotDrawerOpen(false)}
+          initialLot={editingLot}
+        />
+      )}
+
+      {rejectingLot && (
+        <RejectLotModal
+          lot={rejectingLot}
+          lotsCopy={catalogCopy.lots}
+          actionsCopy={actionsCopy}
+          isPending={updateLotStatus.isPending}
+          onClose={() => setRejectingLot(null)}
+          onConfirm={async (lotId, rejectionReason) => {
+            await updateLotStatus.mutateAsync({
+              id: lotId,
+              payload: { approvalStatus: 'REJECTED', rejectionReason }
+            });
+            setRejectingLot(null);
+          }}
+        />
+      )}
+
+      {(activeTab === 'varieties' ||
+        activeTab === 'crops' ||
+        activeTab === 'categories') && (
+        <CatalogDetailSlideOver
+          tab={activeTab}
+          detailId={params.detailId}
+          onClose={handleCloseDetail}
+          onEdit={(item) => {
+            handleCloseDetail();
+            handleOpenEdit(item);
+          }}
+          onDelete={(item) => setDeleteTarget(item)}
+        />
+      )}
 
       <Modal
         isOpen={Boolean(deleteTarget)}

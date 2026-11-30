@@ -4,6 +4,10 @@ export const queryKeys = {
     me: () => ['auth', 'me'],
     session: () => ['auth', 'session']
   },
+  dashboard: {
+    all: ['dashboard'],
+    summary: (filters = {}) => ['dashboard', 'summary', filters]
+  },
   hubs: {
     all: ['hubs'],
     lists: () => ['hubs', 'list'],
@@ -23,7 +27,9 @@ export const queryKeys = {
     details: () => ['crops', 'detail'],
     detail: (id) => ['crops', 'detail', id],
     varieties: (filters = {}) => ['crops', 'varieties', filters],
-    varietyDetail: (id) => ['crops', 'variety-detail', id]
+    varietyDetail: (id) => ['crops', 'variety-detail', id],
+    lots: (filters = {}) => ['crops', 'lots', filters],
+    reviews: (filters = {}) => ['crops', 'reviews', filters]
   },
   pricing: {
     all: ['pricing'],
@@ -50,6 +56,22 @@ export const queryKeys = {
     list: (filters = {}) => ['kyc', 'list', filters],
     details: () => ['kyc', 'detail'],
     detail: (id) => ['kyc', 'detail', id]
+  },
+  farmers: {
+    all: ['farmers'],
+    lists: () => ['farmers', 'list'],
+    list: (filters = {}) => ['farmers', 'list', filters],
+    details: () => ['farmers', 'detail'],
+    detail: (id) => ['farmers', 'detail', id]
+  },
+  intake: {
+    all: ['intake'],
+    tokens: (filters = {}) => ['intake', 'tokens', filters],
+    grns: (filters = {}) => ['intake', 'grns', filters]
+  },
+  payouts: {
+    all: ['payouts'],
+    list: (filters = {}) => ['payouts', 'list', filters]
   },
   finance: {
     all: ['finance'],

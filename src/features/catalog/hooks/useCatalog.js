@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCopy } from '../../../core/constants/index.js';
+import { catalogApi } from '../api/catalog.api.js';
 import { queryKeys } from '../../../core/query/query-keys.js';
+import { useCopy } from '../../../core/constants/index.js';
 import { ACTIONS } from '../../../core/rbac/actions.js';
 import { usePermission } from '../../../core/rbac/usePermission.js';
 import { useUiStore } from '../../../core/ui/ui.store.js';
 import { useUrlQueryState } from '../../../shared/hooks/index.js';
-import { catalogApi } from '../api/catalog.api.js';
 
 export const CATALOG_URL_DEFAULTS = Object.freeze({
   tab: 'varieties',
@@ -14,6 +14,9 @@ export const CATALOG_URL_DEFAULTS = Object.freeze({
   search: '',
   categoryId: '',
   cropId: '',
+  hubId: '',
+  approvalStatus: 'all',
+  moderationStatus: 'all',
   baseUnit: 'all',
   perishability: 'all',
   grade: '',
@@ -160,6 +163,55 @@ export function useVarietyDetail(varietyId, enabled = true) {
   });
 }
 
+export function useHubOptions(enabled = true) {
+  const canView = usePermission(ACTIONS.HUB.READ);
+
+  return useQuery({
+    queryKey: queryKeys.hubs.list({ mode: 'catalog-options' }),
+    queryFn: () => catalogApi.listHubOptions(),
+    enabled: Boolean(canView) && Boolean(enabled)
+  });
+}
+
+export function useLotsList(params, forceEnabled = true) {
+  const canView = usePermission(ACTIONS.HARVEST_LOT.VIEW);
+
+  const queryFilters = {
+    page: params.page || 1,
+    limit: params.limit || 10,
+    ...(params.search ? { search: params.search } : {}),
+    ...(params.hubId ? { hubId: params.hubId } : {}),
+    ...(params.approvalStatus && params.approvalStatus !== 'all'
+      ? { approvalStatus: params.approvalStatus }
+      : {})
+  };
+
+  return useQuery({
+    queryKey: queryKeys.crops.lots(queryFilters),
+    queryFn: () => catalogApi.listLots(queryFilters),
+    enabled: Boolean(canView) && Boolean(forceEnabled)
+  });
+}
+
+export function useReviewsList(params, forceEnabled = true) {
+  const canView = usePermission(ACTIONS.REVIEW.VIEW);
+
+  const queryFilters = {
+    page: params.page || 1,
+    limit: params.limit || 10,
+    ...(params.search ? { search: params.search } : {}),
+    ...(params.moderationStatus && params.moderationStatus !== 'all'
+      ? { moderationStatus: params.moderationStatus }
+      : {})
+  };
+
+  return useQuery({
+    queryKey: queryKeys.crops.reviews(queryFilters),
+    queryFn: () => catalogApi.listReviews(queryFilters),
+    enabled: Boolean(canView) && Boolean(forceEnabled)
+  });
+}
+
 function useCatalogMutation({ mutationFn, successTitle, successMessage = '' }) {
   const queryClient = useQueryClient();
   const addToast = useUiStore((state) => state.addToast);
@@ -236,6 +288,26 @@ export function useCatalogMutations() {
     successTitle: toasts.varietyDeleted
   });
 
+  const createLot = useCatalogMutation({
+    mutationFn: (payload) => catalogApi.createLot(payload),
+    successTitle: toasts.lotCreated
+  });
+
+  const updateLot = useCatalogMutation({
+    mutationFn: ({ id, payload }) => catalogApi.updateLot(id, payload),
+    successTitle: toasts.lotUpdated
+  });
+
+  const updateLotStatus = useCatalogMutation({
+    mutationFn: ({ id, payload }) => catalogApi.updateLotStatus(id, payload),
+    successTitle: toasts.lotStatusUpdated
+  });
+
+  const moderateReview = useCatalogMutation({
+    mutationFn: ({ id, payload }) => catalogApi.moderateReview(id, payload),
+    successTitle: toasts.reviewModerated
+  });
+
   return {
     createCategory,
     updateCategory,
@@ -245,6 +317,10 @@ export function useCatalogMutations() {
     deleteCrop,
     createVariety,
     updateVariety,
-    deleteVariety
+    deleteVariety,
+    createLot,
+    updateLot,
+    updateLotStatus,
+    moderateReview
   };
 }
