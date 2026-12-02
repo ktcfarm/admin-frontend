@@ -10,6 +10,7 @@ import {
   Scale,
   Truck,
   ReceiptText,
+  Headset,
   Palette,
   ChevronLeft,
   ChevronRight,
@@ -39,6 +40,7 @@ const iconMap = {
   Scale,
   Truck,
   ReceiptText,
+  Headset,
   Palette
 };
 
