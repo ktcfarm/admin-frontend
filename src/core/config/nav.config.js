@@ -67,6 +67,14 @@ export const navConfig = Object.freeze([
     requiredAction: ACTIONS.CASH_LEDGER.VIEW
   },
   {
+    key: 'supportTickets',
+    labelKey: 'supportTickets',
+    label: 'Support Tickets',
+    path: ROUTES.SUPPORT,
+    iconName: 'Headset',
+    requiredAction: ACTIONS.DISPUTE.VIEW
+  },
+  {
     key: 'uiKitDev',
     labelKey: 'uiKitDev',
     label: 'UI Kit (Dev)',

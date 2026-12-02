@@ -12,6 +12,7 @@ import { IntakePage } from './features/intake/pages/IntakePage.jsx';
 import { OrdersPage } from './features/orders/pages/OrdersPage.jsx';
 import { PayoutsPage } from './features/payouts/pages/PayoutsPage.jsx';
 import { PricingPage } from './features/pricing/pages/PricingPage.jsx';
+import { SupportPage } from './features/support/pages/SupportPage.jsx';
 import { UiKitShowcasePage } from './features/ui-kit/pages/UiKitShowcasePage.jsx';
 import { ACTIONS } from './core/rbac/actions.js';
 import { ROUTES } from './core/constants/index.js';
@@ -86,6 +87,14 @@ export function App() {
           element={
             <ProtectedRoute requiredAction={ACTIONS.PAYOUT.VIEW}>
               <PayoutsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="support"
+          element={
+            <ProtectedRoute requiredAction={ACTIONS.DISPUTE.VIEW}>
+              <SupportPage />
             </ProtectedRoute>
           }
         />

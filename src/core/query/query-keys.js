@@ -84,6 +84,11 @@ export const queryKeys = {
     lists: () => ['disputes', 'list'],
     list: (filters = {}) => ['disputes', 'list', filters],
     detail: (id) => ['disputes', 'detail', id]
+  },
+  support: {
+    all: ['support'],
+    lists: () => ['support', 'list'],
+    list: (filters = {}) => ['support', 'list', filters]
   }
 };
 

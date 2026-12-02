@@ -11,6 +11,7 @@ export const ROUTES = Object.freeze({
   INTAKE: '/intake',
   ORDERS: '/orders',
   FINANCE: '/finance',
+  SUPPORT: '/support',
   UI_KIT: '/ui-kit'
 });
 

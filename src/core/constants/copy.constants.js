@@ -24,6 +24,7 @@ export const COPY_DICTIONARY = Object.freeze({
       intake: 'Weighbridge Intake',
       orderRouting: 'Order Routing',
       financeLedgers: 'Finance & Ledgers',
+      supportTickets: 'Support Tickets',
       uiKitDev: 'UI Kit (Dev)'
     },
     shell: {
@@ -1293,6 +1294,69 @@ export const COPY_DICTIONARY = Object.freeze({
         updatedMessage: 'Order status updated and buyer notified.',
         actionFailedTitle: 'Order Update Failed'
       }
+    },
+    support: {
+      eyebrow: 'Seva Kendra & Helpdesk',
+      title: 'Support Tickets & Grievances',
+      subtitle: 'Review payout, weighbridge, order, and account issues escalated from Farmer and Buyer mobile apps.',
+      refresh: 'Refresh',
+      searchPlaceholder: 'Search ticket #, reference, user, description...',
+      allStatuses: 'All Statuses',
+      allCategories: 'All Categories',
+      allHubs: 'All Hubs',
+      clearFilters: 'Reset filters',
+      reviewAction: 'Review',
+      emptyTitle: 'No Support Tickets Found',
+      emptyDescription: 'No farmer or buyer grievances match your current filters.',
+      stats: {
+        openTitle: 'Open Tickets',
+        openSubtitle: 'Awaiting triage',
+        inProgressTitle: 'In Progress',
+        inProgressSubtitle: 'Active investigation',
+        resolvedTitle: 'Resolved',
+        resolvedSubtitle: 'Closed with resolution',
+        totalTitle: 'Total Tickets',
+        totalSubtitle: 'In current scope'
+      },
+      statuses: {
+        OPEN: 'Open',
+        IN_PROGRESS: 'In Progress',
+        RESOLVED: 'Resolved',
+        CLOSED: 'Closed'
+      },
+      categories: {
+        PAYOUT_ESCROW: 'Payout & Escrow',
+        WEIGHBRIDGE_GRN: 'Weighbridge & GRN',
+        ORDER_DELIVERY: 'Order & Delivery',
+        KYC_ACCOUNT: 'KYC & Account',
+        OTHER: 'Other'
+      },
+      columns: {
+        ticket: 'Ticket',
+        user: 'Submitted By',
+        issue: 'Issue Summary',
+        hub: 'Hub',
+        status: 'Status',
+        actions: 'Actions'
+      },
+      drawer: {
+        currentStatus: 'Current Status',
+        referenceCode: 'Reference #',
+        submittedBy: 'Submitted By',
+        assignedHub: 'Hub Scope',
+        issueDetails: 'Issue Details',
+        updateStatus: 'Update Status',
+        adminNotesLabel: 'Admin Resolution Notes',
+        adminNotesPlaceholder: 'Add action taken or resolution summary for the farmer/buyer...',
+        resolveNotifyHint: 'Setting status to Resolved sends an in-app notification to the user.',
+        cancel: 'Cancel',
+        saveAction: 'Save Update'
+      },
+      toasts: {
+        updatedTitle: 'Ticket Updated',
+        updatedMessage: 'Support ticket status updated successfully.',
+        failedTitle: 'Update Failed'
+      }
     }
   },
   HI: {
@@ -1318,6 +1382,7 @@ export const COPY_DICTIONARY = Object.freeze({
       intake: 'तौल एवं जीआरएन',
       orderRouting: 'ऑर्डर रूटिंग',
       financeLedgers: 'वित्त और बहीखाता',
+      supportTickets: 'सहायता टिकट',
       uiKitDev: 'यूआई किट (देव)'
     },
     shell: {
@@ -2586,6 +2651,69 @@ export const COPY_DICTIONARY = Object.freeze({
         updatedTitle: 'ऑर्डर स्थिति अपडेट',
         updatedMessage: 'ऑर्डर स्थिति अपडेट की गई और खरीदार को सूचित किया गया।',
         actionFailedTitle: 'ऑर्डर अपडेट विफल'
+      }
+    },
+    support: {
+      eyebrow: 'सेवा केंद्र और हेल्पडेस्क',
+      title: 'सहायता टिकट और शिकायतें',
+      subtitle: 'किसान और खरीदार ऐप से प्राप्त भुगतान, तौल, ऑर्डर और खाता शिकायतों का समाधान करें।',
+      refresh: 'रीफ़्रेश करें',
+      searchPlaceholder: 'टिकट #, संदर्भ, उपयोगकर्ता खोजें...',
+      allStatuses: 'सभी स्थितियाँ',
+      allCategories: 'सभी श्रेणियाँ',
+      allHubs: 'सभी केंद्र',
+      clearFilters: 'फ़िल्टर रीसेट करें',
+      reviewAction: 'समीक्षा',
+      emptyTitle: 'कोई सहायता टिकट नहीं मिला',
+      emptyDescription: 'वर्तमान फ़िल्टर से कोई शिकायत मेल नहीं खाती।',
+      stats: {
+        openTitle: 'खुले टिकट',
+        openSubtitle: 'समीक्षा की प्रतीक्षा में',
+        inProgressTitle: 'प्रगति पर',
+        inProgressSubtitle: 'जांच चल रही है',
+        resolvedTitle: 'समाधान हो गया',
+        resolvedSubtitle: 'समाधान के साथ बंद',
+        totalTitle: 'कुल टिकट',
+        totalSubtitle: 'वर्तमान दायरे में'
+      },
+      statuses: {
+        OPEN: 'खुला (Open)',
+        IN_PROGRESS: 'प्रगति पर',
+        RESOLVED: 'समाधान (Resolved)',
+        CLOSED: 'बंद (Closed)'
+      },
+      categories: {
+        PAYOUT_ESCROW: 'भुगतान और एस्क्रो',
+        WEIGHBRIDGE_GRN: 'धर्मकांटा और जीआरएन',
+        ORDER_DELIVERY: 'ऑर्डर और डिलीवरी',
+        KYC_ACCOUNT: 'केवाईसी और खाता',
+        OTHER: 'अन्य'
+      },
+      columns: {
+        ticket: 'टिकट',
+        user: 'आवेदक',
+        issue: 'समस्या विवरण',
+        hub: 'केंद्र',
+        status: 'स्थिति',
+        actions: 'कार्रवाई'
+      },
+      drawer: {
+        currentStatus: 'वर्तमान स्थिति',
+        referenceCode: 'संदर्भ संख्या #',
+        submittedBy: 'द्वारा सबमिट किया गया',
+        assignedHub: 'केंद्र दायरा',
+        issueDetails: 'समस्या का विवरण',
+        updateStatus: 'स्थिति अपडेट करें',
+        adminNotesLabel: 'एडमिन समाधान नोट्स',
+        adminNotesPlaceholder: 'की गई कार्रवाई या समाधान विवरण लिखें...',
+        resolveNotifyHint: 'स्थिति "समाधान" करने पर उपयोगकर्ता को ऐप नोटिफिकेशन भेजा जाएगा।',
+        cancel: 'रद्द करें',
+        saveAction: 'अपडेट सहेजें'
+      },
+      toasts: {
+        updatedTitle: 'टिकट अपडेट किया गया',
+        updatedMessage: 'सहायता टिकट की स्थिति सफलतापूर्वक अपडेट हुई।',
+        failedTitle: 'अपडेट विफल'
       }
     }
   }
